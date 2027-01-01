@@ -547,12 +547,31 @@
          * ----------------------------------------------------------- */
         function sanitizeEnglishForTTS(text) {
             if (!text) return '';
-            // Only fix hard-G and genuinely mispronounced words—no hyphens that cause stuttering
+            // Natural, unhyphenated phonetic spellings so English TTS never stumbles on Indian names
             const map = [
                 [/\bBhagavad[\s-]+Gita\b/gi, 'Bhagavad Geeta'],
                 [/\bGita\b/gi, 'Geeta'],
-                [/\bRamayana\b/gi, 'Ramayana'],
-                [/\bMahabharata\b/gi, 'Mahabharata']
+                [/\bRamayana\b/gi, 'Rahmahyana'],
+                [/\bMahabharata\b/gi, 'Mahabharata'],
+                [/\bBala\s+Kanda\b/gi, 'Bala Kahnda'],
+                [/\bAyodhya\b/gi, 'Ayodhya'],
+                [/\bAranya\s+Kanda\b/gi, 'Aranya Kahnda'],
+                [/\bKishkindha\b/gi, 'Kishkinda'],
+                [/\bSundara\s+Kanda\b/gi, 'Sundara Kahnda'],
+                [/\bYuddha\s+Kanda\b/gi, 'Yudha Kahnda'],
+                [/\bUttara\s+Kanda\b/gi, 'Uttara Kahnda'],
+                [/\bKanda\b/gi, 'Kahnda'],
+                [/\bValmiki\b/gi, 'Valmeeki'],
+                [/\bNarada\b/gi, 'Narada'],
+                [/\bIkshvaku\b/gi, 'Ikshvahku'],
+                [/\bDasharatha\b/gi, 'Dasharatha'],
+                [/\bKaikeyi\b/gi, 'Kaikeyee'],
+                [/\bNaimisharanya\b/gi, 'Naimisha Aranya'],
+                [/\bShaunaka\b/gi, 'Shawnaka'],
+                [/\bUgrashrava\b/gi, 'Ugra Shrava'],
+                [/\bSauti\b/gi, 'Sowti'],
+                [/\bVyasa\b/gi, 'Vyahsa'],
+                [/\bParva\b/gi, 'Parva']
             ];
             let out = text;
             for (const [re, rep] of map) out = out.replace(re, rep);
@@ -589,7 +608,9 @@
                 if (/natural|enhanced|premium|neural/i.test(n)) s += 120;
                 if (/samantha|ava|daniel|rishi|aaron|arthur|oliver|karen|moira|google uk english male|google us english/i.test(n)) s += 60;
                 if (/compact|eloquence|albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|jester|organ|pipe|superstar|trinoids|whisper|zarvox/i.test(n)) s -= 200;
-                if ((v.lang || '').toLowerCase() === 'en-in') s += 20;
+                // Strongly prioritize Indian English (en-IN) so Indian names are pronounced cleanly
+                if ((v.lang || '').toLowerCase() === 'en-in') s += 80;
+                if (/rishi|veena|neerja|heera|ravi/i.test(n)) s += 40;
                 if ((v.lang || '').toLowerCase() === 'en-gb') s += 12;
                 if ((v.lang || '').toLowerCase() === 'en-us') s += 8;
                 return s;
@@ -664,10 +685,8 @@
             const u = new SpeechSynthesisUtterance(clean);
             u.lang = voice ? voice.lang : (lang === 'hi' ? 'hi-IN' : 'en-IN');
             if (voice) u.voice = voice;
-            // Keep English pitch neutral (1.0) and rate clean to prevent warbling/shaking
-            u.rate = lang === 'en'
-                ? Math.max(0.75, Math.min(1.4, (Number(state.voiceRate) || 1.0) * 0.96))
-                : Math.max(0.70, Math.min(1.4, (Number(state.voiceRate) || 1.0) * 0.92));
+            // Neutral pitch (1.0) and native 1.0x rate eliminate syllable shaking on Indian names
+            u.rate = Math.max(0.75, Math.min(1.4, Number(state.voiceRate) || 1.0));
             u.pitch = 1.0;
             u.onend = () => { if (onEndCallback) onEndCallback(); };
             u.onerror = () => { if (onEndCallback) onEndCallback(); };
