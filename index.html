@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#FAF4EB">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Epic Story">
+    <!-- Clean iOS-friendly App Icon -->
+    <link rel="icon" type="image/png" href="icon.png?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="icon.png?v=2">
+    <title>Epic Storyteller — Ramayan &amp; Mahabharat</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        parchment: '#FAF4EB',
+                        parchmentDark: '#120F17',
+                        saffron: '#C2591A',
+                        saffronHover: '#A34712',
+                        saffronSoft: '#FBEFE6',
+                        saffronDarkSoft: '#3A2316',
+                        ink: '#2C2621',
+                        inkMuted: '#6D6257',
+                        inkDark: '#F4EDE4',
+                        inkDarkMuted: '#B2A699',
+                        borderLight: '#EAE3D8',
+                        borderDark: '#3A3142'
+                    },
+                    fontFamily: {
+                        serif: ['Lora', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        devanagari: ['"Noto Serif Devanagari"', 'serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #FAF4EB;
+            background-image:
+                radial-gradient(at 12% 8%, rgba(251, 191, 36, 0.24) 0px, transparent 50%),
+                radial-gradient(at 88% 12%, rgba(234, 88, 12, 0.16) 0px, transparent 48%),
+                radial-gradient(at 50% 92%, rgba(244, 114, 182, 0.14) 0px, transparent 52%),
+                linear-gradient(160deg, #FFFBF5 0%, #FAF0E1 52%, #F5E8D8 100%);
+            background-attachment: fixed;
+            color: #2C2621;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.35s ease, color 0.35s ease;
+            overflow-x: hidden;
+        }
+        html.dark body {
+            background-color: #0F0D14;
+            background-image:
+                radial-gradient(at 15% 10%, rgba(194, 89, 26, 0.28) 0px, transparent 50%),
+                radial-gradient(at 85% 18%, rgba(217, 119, 6, 0.18) 0px, transparent 48%),
+                radial-gradient(at 50% 88%, rgba(88, 28, 135, 0.26) 0px, transparent 55%),
+                linear-gradient(165deg, #0E0C14 0%, #16111B 50%, #120F17 100%);
+            color: #F4EDE4;
+        }
+        .ambient-orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(85px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.55;
+            animation: floatOrb 18s ease-in-out infinite alternate;
+        }
+        html.dark .ambient-orb { opacity: 0.34; }
+        @keyframes floatOrb {
+            0% { transform: translate(0px, 0px) scale(1); }
+            100% { transform: translate(24px, -18px) scale(1.08); }
+        }
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.80), rgba(255, 249, 240, 0.58));
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.88);
+            box-shadow: 0 12px 36px -12px rgba(194, 89, 26, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+        }
+        html.dark .glass-card {
+            background: linear-gradient(145deg, rgba(38, 31, 46, 0.74), rgba(23, 19, 29, 0.64));
+            border: 1px solid rgba(245, 198, 130, 0.20);
+            box-shadow: 0 16px 40px -14px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 232, 196, 0.18);
+        }
+        .glass-hero {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 245, 230, 0.70) 60%, rgba(254, 235, 200, 0.64) 100%);
+            backdrop-filter: blur(22px) saturate(175%);
+            -webkit-backdrop-filter: blur(22px) saturate(175%);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            box-shadow: 0 20px 50px -16px rgba(194, 89, 26, 0.26), inset 0 1.5px 0 rgba(255, 255, 255, 1);
+        }
+        html.dark .glass-hero {
+            background: linear-gradient(135deg, rgba(52, 36, 36, 0.80) 0%, rgba(30, 24, 38, 0.76) 55%, rgba(46, 30, 22, 0.74) 100%);
+            border: 1px solid rgba(251, 191, 36, 0.34);
+            box-shadow: 0 22px 54px -16px rgba(0, 0, 0, 0.74), inset 0 1px 0 rgba(253, 224, 171, 0.30);
+        }
+        .btn-gloss {
+            background: linear-gradient(135deg, #E06D22 0%, #C2591A 55%, #A9450E 100%);
+            color: #FFFFFF;
+            box-shadow: 0 8px 22px -6px rgba(194, 89, 26, 0.55), inset 0 1px 0 rgba(255, 245, 225, 0.55);
+            transition: transform 0.2s ease, box-shadow 0.25s ease;
+        }
+        .btn-gloss:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 26px -6px rgba(217, 119, 6, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        }
+        .btn-gloss:active { transform: translateY(0px) scale(0.98); }
+        .glass-bar {
+            background: rgba(255, 251, 245, 0.78);
+            backdrop-filter: blur(20px) saturate(170%);
+            -webkit-backdrop-filter: blur(20px) saturate(170%);
+            border-color: rgba(255, 255, 255, 0.78);
+        }
+        html.dark .glass-bar {
+            background: rgba(18, 14, 24, 0.80);
+            border-color: rgba(251, 191, 36, 0.16);
+        }
+        .icon-glow {
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 0 18px rgba(217, 119, 6, 0.42);
+        }
+        .active-verse-card {
+            border-color: #C2591A !important;
+            background: rgba(251, 239, 230, 0.82) !important;
+            box-shadow: 0 0 22px -4px rgba(194, 89, 26, 0.28) !important;
+        }
+        html.dark .active-verse-card {
+            border-color: #F59E0B !important;
+            background: rgba(68, 38, 22, 0.78) !important;
+            box-shadow: 0 0 24px -4px rgba(245, 158, 11, 0.30) !important;
+        }
+        .fade-in { animation: fadeIn 0.25s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col relative">
+
+    <!-- Ambient Glow Orbs -->
+    <div class="ambient-orb w-72 h-72 sm:w-96 sm:h-96 bg-amber-300/60 dark:bg-amber-600/30 top-[-60px] left-[-60px]"></div>
+    <div class="ambient-orb w-64 h-64 sm:w-80 sm:h-80 bg-orange-400/45 dark:bg-orange-700/25 top-[30%] right-[-70px]" style="animation-delay: -6s;"></div>
+    <div class="ambient-orb w-64 h-64 sm:w-96 sm:h-96 bg-rose-300/45 dark:bg-purple-800/30 bottom-[-40px] left-[25%]" style="animation-delay: -11s;"></div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 glass-bar border-b">
+        <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
+            <button type="button" onclick="switchView('player')" class="flex items-center gap-3 text-left">
+                <div class="w-10 h-10 rounded-full overflow-hidden bg-gradient-to-br from-amber-100 to-orange-200 dark:from-saffronDarkSoft dark:to-amber-950 flex items-center justify-center icon-glow shrink-0">
+                    <img src="icon.png?v=2" alt="Epic Story" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
+                    <span class="hidden font-devanagari text-lg font-semibold text-saffron">ॐ</span>
+                </div>
+                <div>
+                    <h1 class="font-serif font-semibold text-base sm:text-lg leading-tight text-ink dark:text-inkDark">Epic Storyteller</h1>
+                    <p class="text-[10px] uppercase tracking-widest text-inkMuted dark:text-inkDarkMuted">Ramayan &amp; Mahabharat</p>
+                </div>
+            </button>
+
+            <div class="flex items-center gap-1.5">
+                <button type="button" onclick="toggleVoiceLanguage()" id="headerLangBtn" class="px-2.5 py-1.5 rounded-full text-xs font-semibold border border-saffron/30 bg-saffronSoft dark:bg-saffronDarkSoft text-saffron hover:bg-saffron hover:text-white transition-colors">
+                    EN
+                </button>
+                <button type="button" onclick="toggleDarkMode()" id="themeToggleBtn" class="p-2.5 rounded-full text-inkMuted dark:text-inkDarkMuted hover:text-saffron transition-colors" title="Toggle Dark Mode">
+                    <i class="fa-regular fa-moon text-sm"></i>
+                </button>
+                <button type="button" onclick="openSettingsModal()" class="p-2.5 rounded-full text-inkMuted dark:text-inkDarkMuted hover:text-saffron transition-colors" title="Settings">
+                    <i class="fa-solid fa-sliders text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Area -->
+    <main class="relative z-10 flex-1 max-w-4xl w-full mx-auto px-4 pt-5 pb-28 sm:pb-24">
+
+        <!-- PLAYER VIEW -->
+        <section id="view-player" class="space-y-5 fade-in">
+            <!-- Epic Switcher -->
+            <div class="glass-card rounded-2xl p-1 flex gap-1">
+                <button type="button" id="epicBtnRamayan" onclick="selectEpic('ramayan')" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all btn-gloss">
+                    Ramayana (Valmiki)
+                </button>
+                <button type="button" id="epicBtnMahabharat" onclick="selectEpic('mahabharat')" class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium transition-all text-inkMuted dark:text-inkDarkMuted hover:text-ink dark:hover:text-inkDark">
+                    Mahabharata
+                </button>
+            </div>
+
+            <!-- Now Playing Story Card -->
+            <div class="glass-hero rounded-3xl p-5 sm:p-7 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span id="playerEpicBadge" class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-saffron bg-white/75 dark:bg-amber-950/60 border border-saffron/20 px-3 py-1 rounded-full">
+                        Bala Kanda • Ch 1
+                    </span>
+                    <span id="playerSourceBadge" class="text-[11px] font-medium text-inkMuted dark:text-inkDarkMuted">
+                        Offline Ready
+                    </span>
+                </div>
+
+                <div>
+                    <h2 id="playerChapterTitle" class="font-serif text-xl sm:text-2xl font-medium text-ink dark:text-inkDark leading-snug">
+                        Narada's Narration of Rama
+                    </h2>
+                    <p id="playerVerseIndicator" class="text-xs text-saffron font-medium mt-1">
+                        Ready • Verse 1
+                    </p>
+                </div>
+
+                <!-- 5-Second Chapter Pause Countdown Banner -->
+                <div id="chapterCountdownBanner" class="hidden rounded-2xl bg-amber-500/15 dark:bg-amber-500/20 border border-amber-500/40 px-4 py-3 text-center">
+                    <p class="text-xs font-semibold text-saffron">
+                        <i class="fa-solid fa-hourglass-half mr-1.5 animate-pulse"></i>
+                        Chapter Complete — Next chapter starts in <span id="countdownSeconds" class="text-sm font-bold">5</span>s...
+                    </p>
+                </div>
+
+                <!-- Active Story Text -->
+                <div id="activeStoryBox" class="rounded-2xl bg-white/60 dark:bg-black/20 border border-borderLight/70 dark:border-borderDark/70 p-4 sm:p-5 min-h-[110px]">
+                    <p id="activeStoryText" class="font-serif text-sm sm:text-base leading-relaxed text-ink dark:text-inkDark">
+                        Press Play to begin continuous story narration. The app will announce the chapter number, narrate verse by verse directly as a story, pause for 5 seconds between chapters, and continue until you pause or stop.
+                    </p>
+                </div>
+
+                <!-- Main Audio Controls -->
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+                    <button type="button" onclick="prevChapter()" title="Previous Chapter" class="w-11 h-11 rounded-full glass-card flex items-center justify-center text-ink dark:text-inkDark hover:text-saffron transition-colors">
+                        <i class="fa-solid fa-backward-step text-sm"></i>
+                    </button>
+                    <button type="button" id="mainPlayPauseBtn" onclick="toggleContinuousPlay()" class="btn-gloss px-7 py-3 rounded-full text-sm font-semibold flex items-center gap-2.5 min-w-[150px] justify-center">
+                        <i class="fa-solid fa-play"></i> <span>Play Story</span>
+                    </button>
+                    <button type="button" id="mainStopBtn" onclick="stopAllPlayback()" title="Stop" class="w-11 h-11 rounded-full glass-card flex items-center justify-center text-inkMuted dark:text-inkDarkMuted hover:text-red-500 transition-colors">
+                        <i class="fa-solid fa-stop text-sm"></i>
+                    </button>
+                    <button type="button" onclick="nextChapter(false)" title="Next Chapter" class="w-11 h-11 rounded-full glass-card flex items-center justify-center text-ink dark:text-inkDark hover:text-saffron transition-colors">
+                        <i class="fa-solid fa-forward-step text-sm"></i>
+                    </button>
+                </div>
+
+                <!-- Utility Row: Language, Speed, Download JSON -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-borderLight/60 dark:border-borderDark/60 text-xs">
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="setVoiceLanguage('en')" id="playerLangEn" class="px-2.5 py-1 rounded-lg font-medium border transition-colors">English</button>
+                        <button type="button" onclick="setVoiceLanguage('hi')" id="playerLangHi" class="px-2.5 py-1 rounded-lg font-medium border transition-colors">हिन्दी</button>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="setVoiceRate(0.8)" id="playerRate08" class="px-2 py-1 rounded-lg border text-[11px]">0.8x</button>
+                        <button type="button" onclick="setVoiceRate(1.0)" id="playerRate10" class="px-2 py-1 rounded-lg border text-[11px]">1.0x</button>
+                        <button type="button" onclick="setVoiceRate(1.2)" id="playerRate12" class="px-2 py-1 rounded-lg border text-[11px]">1.2x</button>
+                    </div>
+                    <button type="button" onclick="downloadCurrentChapterJSON()" class="px-3 py-1 rounded-lg bg-saffronSoft dark:bg-saffronDarkSoft text-saffron font-medium hover:bg-saffron hover:text-white transition-colors flex items-center gap-1.5">
+                        <i class="fa-solid fa-download text-[10px]"></i> Save .json
+                    </button>
+                </div>
+            </div>
+
+            <!-- Current Chapter Verse-by-Verse List (Tap any verse to start there) -->
+            <div class="space-y-2.5">
+                <div class="flex items-center justify-between px-1">
+                    <h3 class="font-serif text-base font-medium text-ink dark:text-inkDark">Chapter Story Flow</h3>
+                    <span class="text-[11px] text-inkMuted dark:text-inkDarkMuted">Tap any verse to start there</span>
+                </div>
+                <div id="chapterVersesList" class="space-y-2"></div>
+            </div>
+        </section>
+
+        <!-- LIBRARY & INSTANT JUMP VIEW -->
+        <section id="view-library" class="hidden space-y-5 fade-in">
+            <div>
+                <h2 class="font-serif text-2xl font-medium text-ink dark:text-inkDark">Epic Library &amp; Instant Jump</h2>
+                <p class="text-xs text-inkMuted dark:text-inkDarkMuted mt-0.5">Start listening from any Kanda, Parva, Chapter, or Verse instantly.</p>
+            </div>
+
+            <!-- Instant Jump Card -->
+            <div class="glass-card rounded-3xl p-5 space-y-3">
+                <h3 class="text-xs font-semibold uppercase tracking-widest text-saffron flex items-center gap-1.5">
+                    <i class="fa-solid fa-bolt"></i> Jump Directly to Chapter / Verse
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+                    <select id="jumpEpic" onchange="populateJumpBooks()" class="px-3 py-2.5 rounded-xl bg-parchment dark:bg-parchmentDark border border-borderLight dark:border-borderDark text-xs font-medium focus:outline-none focus:border-saffron">
+                        <option value="ramayan">Ramayana</option>
+                        <option value="mahabharat">Mahabharata</option>
+                    </select>
+                    <select id="jumpBook" class="px-3 py-2.5 rounded-xl bg-parchment dark:bg-parchmentDark border border-borderLight dark:border-borderDark text-xs font-medium focus:outline-none focus:border-saffron"></select>
+                    <input type="number" id="jumpChapter" min="1" value="1" placeholder="Chapter #" class="px-3 py-2.5 rounded-xl bg-parchment dark:bg-parchmentDark border border-borderLight dark:border-borderDark text-xs focus:outline-none focus:border-saffron">
+                    <input type="number" id="jumpVerse" min="1" value="1" placeholder="Verse #" class="px-3 py-2.5 rounded-xl bg-parchment dark:bg-parchmentDark border border-borderLight dark:border-borderDark text-xs focus:outline-none focus:border-saffron">
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="executeInstantJump(true)" class="btn-gloss px-5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5">
+                        <i class="fa-solid fa-play text-[10px]"></i> Jump &amp; Start Continuous Play
+                    </button>
+                    <button type="button" onclick="executeInstantJump(false)" class="px-4 py-2 rounded-xl border border-borderLight dark:border-borderDark text-xs font-medium hover:border-saffron">
+                        Open Only
+                    </button>
+                </div>
+            </div>
+
+            <!-- Directory Browser -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 id="dirTitle" class="font-serif text-lg font-medium text-ink dark:text-inkDark">Ramayana — 7 Kandas</h3>
+                    <div class="flex gap-1.5">
+                        <button type="button" onclick="setLibraryEpic('ramayan')" id="libEpicRam" class="px-3 py-1 rounded-full text-xs font-medium btn-gloss">Ramayana</button>
+                        <button type="button" onclick="setLibraryEpic('mahabharat')" id="libEpicMhb" class="px-3 py-1 rounded-full text-xs font-medium border border-borderLight dark:border-borderDark text-inkMuted dark:text-inkDarkMuted">Mahabharata</button>
+                    </div>
+                </div>
+                <div id="booksGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                <div id="bookChaptersPanel" class="hidden space-y-3">
+                    <button type="button" onclick="closeBookChapters()" class="inline-flex items-center gap-1.5 text-xs font-medium text-saffron hover:underline">
+                        <i class="fa-solid fa-arrow-left text-[10px]"></i> Back to Books
+                    </button>
+                    <div class="glass-card rounded-2xl p-4 space-y-3">
+                        <h4 id="selectedBookTitle" class="font-serif text-lg font-medium text-ink dark:text-inkDark"></h4>
+                        <div id="chaptersNumberGrid" class="grid grid-cols-5 sm:grid-cols-8 gap-2 max-h-[340px] overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 left-0 right-0 z-30 glass-bar border-t">
+        <div class="max-w-md mx-auto flex items-center justify-around h-16 px-2">
+            <button type="button" data-nav="player" onclick="switchView('player')" class="nav-btn flex flex-col items-center justify-center gap-1 flex-1 py-2 text-saffron transition-colors">
+                <i class="fa-solid fa-headphones text-base"></i>
+                <span class="text-[10px] font-medium">Story Player</span>
+            </button>
+            <button type="button" data-nav="library" onclick="switchView('library')" class="nav-btn flex flex-col items-center justify-center gap-1 flex-1 py-2 text-inkMuted dark:text-inkDarkMuted transition-colors">
+                <i class="fa-solid fa-book-open text-base"></i>
+                <span class="text-[10px] font-medium">Library &amp; Jump</span>
+            </button>
+            <button type="button" onclick="openSettingsModal()" class="flex flex-col items-center justify-center gap-1 flex-1 py-2 text-inkMuted dark:text-inkDarkMuted hover:text-saffron transition-colors">
+                <i class="fa-solid fa-sliders text-base"></i>
+                <span class="text-[10px] font-medium">Settings</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- SETTINGS MODAL -->
+    <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl fade-in space-y-5">
+            <div class="flex items-center justify-between">
+                <h3 class="font-serif text-xl font-medium text-ink dark:text-inkDark">Settings</h3>
+                <button type="button" onclick="closeSettingsModal()" class="p-2 text-inkMuted hover:text-saffron"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <!-- Voice Pickers -->
+            <div class="p-4 rounded-2xl bg-parchment/80 dark:bg-parchmentDark/80 border border-borderLight dark:border-borderDark space-y-3">
+                <h4 class="text-xs font-semibold uppercase tracking-widest text-saffron">Voice Settings (100% Free Offline)</h4>
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-medium">English Voice (Male-preferred)</label>
+                    <div class="flex gap-1.5">
+                        <select id="settingsEnVoice" onchange="setSelectedVoice('en', this.value)" class="flex-1 min-w-0 px-2.5 py-2 rounded-xl bg-white dark:bg-black/30 border border-borderLight dark:border-borderDark text-[11px]"></select>
+                        <button type="button" onclick="testVoice('en')" class="px-2.5 py-2 rounded-xl bg-saffronSoft dark:bg-saffronDarkSoft text-saffron text-[11px] font-semibold">Test</button>
+                    </div>
+                </div>
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-medium">Hindi Voice (Strict hi-IN only)</label>
+                    <div class="flex gap-1.5">
+                        <select id="settingsHiVoice" onchange="setSelectedVoice('hi', this.value)" class="flex-1 min-w-0 px-2.5 py-2 rounded-xl bg-white dark:bg-black/30 border border-borderLight dark:border-borderDark text-[11px]"></select>
+                        <button type="button" onclick="testVoice('hi')" class="px-2.5 py-2 rounded-xl bg-saffronSoft dark:bg-saffronDarkSoft text-saffron text-[11px] font-semibold">Test</button>
+                    </div>
+                    <p id="hiMissingNotice" class="hidden text-[10px] text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/50 rounded-xl px-2.5 py-2">
+                        No Hindi (hi-IN) voice found on this device. Install Hindi in iOS Settings &rarr; Accessibility &rarr; Spoken Content &rarr; Voices &rarr; Hindi.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Gemini API Settings (Free Tier) -->
+            <div class="p-4 rounded-2xl bg-parchment/80 dark:bg-parchmentDark/80 border border-borderLight dark:border-borderDark space-y-3">
+                <h4 class="text-xs font-semibold uppercase tracking-widest text-saffron">Gemini AI (Hybrid Chapter Loader)</h4>
+                <p class="text-[10px] text-inkMuted dark:text-inkDarkMuted leading-relaxed">
+                    The app first checks external GitHub files in <code>./data/ramayan/</code> or <code>./data/mahabharat/</code>. If not uploaded yet, it uses your free Gemini key and caches the chapter locally (plus you can click <strong>Save .json</strong> to upload to GitHub).
+                </p>
+                <input type="password" id="settingsApiKey" oninput="saveSettingsFromUI()" placeholder="Paste free Google AI Studio API key..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-black/30 border border-borderLight dark:border-borderDark text-xs">
+                <select id="settingsModel" onchange="saveSettingsFromUI()" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-black/30 border border-borderLight dark:border-borderDark text-xs">
+                    <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Fast / High Free Quota)</option>
+                    <option value="gemini-3-flash-preview">gemini-3-flash-preview</option>
+                    <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] bg-ink dark:bg-inkDark text-parchment dark:text-parchmentDark px-4 py-2 rounded-full text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+    <script>
+        /* -----------------------------------------------------------
+         * EPIC DIRECTORIES (Valmiki Ramayana & Mahabharata)
+         * ----------------------------------------------------------- */
+        const EPICS_META = {
+            ramayan: {
+                name_en: "Ramayana",
+                name_hi: "रामायण",
+                folder: "ramayan",
+                bookPrefix: "kanda",
+                bookLabel_en: "Kanda",
+                bookLabel_hi: "काण्ड",
+                books: [
+                    { num: 1, title_en: "Bala Kanda", title_hi: "बालकाण्ड", chapters: 77 },
+                    { num: 2, title_en: "Ayodhya Kanda", title_hi: "अयोध्याकाण्ड", chapters: 119 },
+                    { num: 3, title_en: "Aranya Kanda", title_hi: "अरण्यकाण्ड", chapters: 75 },
+                    { num: 4, title_en: "Kishkindha Kanda", title_hi: "किष्किन्धाकाण्ड", chapters: 67 },
+                    { num: 5, title_en: "Sundara Kanda", title_hi: "सुन्दरकाण्ड", chapters: 68 },
+                    { num: 6, title_en: "Yuddha Kanda", title_hi: "युद्धकाण्ड", chapters: 128 },
+                    { num: 7, title_en: "Uttara Kanda", title_hi: "उत्तरकाण्ड", chapters: 111 }
+                ]
+            },
+            mahabharat: {
+                name_en: "Mahabharata",
+                name_hi: "महाभारत",
+                folder: "mahabharat",
+                bookPrefix: "parva",
+                bookLabel_en: "Parva",
+                bookLabel_hi: "पर्व",
+                books: [
+                    { num: 1, title_en: "Adi Parva", title_hi: "आदि पर्व", chapters: 225 },
+                    { num: 2, title_en: "Sabha Parva", title_hi: "सभा पर्व", chapters: 72 },
+                    { num: 3, title_en: "Vana Parva", title_hi: "वन पर्व", chapters: 313 },
+                    { num: 4, title_en: "Virata Parva", title_hi: "विराट पर्व", chapters: 72 },
+                    { num: 5, title_en: "Udyoga Parva", title_hi: "उद्योग पर्व", chapters: 199 },
+                    { num: 6, title_en: "Bhishma Parva", title_hi: "भीष्म पर्व", chapters: 124 },
+                    { num: 7, title_en: "Drona Parva", title_hi: "द्रोण पर्व", chapters: 202 },
+                    { num: 8, title_en: "Karna Parva", title_hi: "कर्ण पर्व", chapters: 96 },
+                    { num: 9, title_en: "Shalya Parva", title_hi: "शल्य पर्व", chapters: 65 },
+                    { num: 10, title_en: "Sauptika Parva", title_hi: "सौप्तिक पर्व", chapters: 18 },
+                    { num: 11, title_en: "Stri Parva", title_hi: "स्त्री पर्व", chapters: 27 },
+                    { num: 12, title_en: "Shanti Parva", title_hi: "शान्ति पर्व", chapters: 365 },
+                    { num: 13, title_en: "Anushasana Parva", title_hi: "अनुशासन पर्व", chapters: 168 },
+                    { num: 14, title_en: "Ashvamedhika Parva", title_hi: "आश्वमेधिक पर्व", chapters: 92 },
+                    { num: 15, title_en: "Ashramavasika Parva", title_hi: "आश्रमवासिक पर्व", chapters: 39 },
+                    { num: 16, title_en: "Mausala Parva", title_hi: "मौसल पर्व", chapters: 8 },
+                    { num: 17, title_en: "Mahaprasthanika Parva", title_hi: "महाप्रस्थानिक पर्व", chapters: 3 },
+                    { num: 18, title_en: "Svargarohana Parva", title_hi: "स्वर्गारोहण पर्व", chapters: 6 }
+                ]
+            }
+        };
+
+        /* Bundled Offline Sample Chapters so the app works immediately */
+        const BUNDLED_CHAPTERS = {
+            "ramayan_1_1": {
+                epic: "ramayan", book: 1, chapter: 1,
+                title_en: "Narada's Narration of Rama",
+                title_hi: "नारद द्वारा राम-कथा का संक्षेप",
+                verses: [
+                    { v: 1, en: "The great sage Valmiki, deeply devoted to spiritual study and truth, approached the celestial sage Narada and asked a heartfelt question.", hi: "तप और स्वाध्याय में लीन महर्षि वाल्मीकि ने देवर्षि नारद से एक अत्यंत सुंदर प्रश्न पूछा।" },
+                    { v: 2, en: "Is there anyone walking this earth today who is truly virtuous, brave, truthful, firm in vows, and dedicated to the welfare of all living beings?", hi: "हे मुनिश्रेष्ठ! इस समय संसार में ऐसा कौन पुरुष है जो गुणवान, वीर्यवान, धर्मज्ञ, कृतज्ञ और सत्यवादी हो?" },
+                    { v: 3, en: "Hearing this, Narada smiled with quiet joy and replied that such rare virtues indeed unite in one noble prince born in the lineage of Ikshvaku, known to all as Rama.", hi: "यह सुनकर देवर्षि नारद प्रसन्न हुए और बोले कि ऐसे दुर्लभ सद्गुण इक्ष्वाकु वंश में उत्पन्न एक ही महापुरुष में मिलते हैं, जिनका नाम श्रीराम है।" },
+                    { v: 4, en: "Rama is calm as the ocean, steadfast like the Himalayas, radiant in wisdom, gentle toward the humble, and a tireless protector of righteousness.", hi: "श्रीराम समुद्र के समान गंभीर, हिमालय के समान धैर्यवान, ज्ञान से तेजस्वी, दीनों के प्रति करुणावान और धर्म के निरंतर रक्षक हैं।" },
+                    { v: 5, en: "King Dasharatha joyfully resolved to crown his beloved eldest son as heir, yet to honor his father's sacred promise to Kaikeyi, Rama willingly accepted fourteen years of forest exile without a trace of anger.", hi: "राजा दशरथ ने अपने प्रिय ज्येष्ठ पुत्र को युवराज बनाने का निश्चय किया, किंतु पिता के सत्य वचन की रक्षा के लिए श्रीराम ने बिना किसी क्रोध के चौदह वर्षों का वनवास सहर्ष स्वीकार कर लिया।" }
+                ]
+            },
+            "mahabharat_1_1": {
+                epic: "mahabharat", book: 1, chapter: 1,
+                title_en: "The Gathering at Naimisharanya",
+                title_hi: "नैमिषारण्य में ऋषियों का समागम",
+                verses: [
+                    { v: 1, en: "In the sacred forest of Naimisharanya, sages gathered for a long spiritual retreat led by the wise Kulapati Shaunaka.", hi: "पवित्र नैमिषारण्य वन में कुलपति शौनक जी के नेतृत्व में अनेक ऋषि-मुनि एक दीर्घ सत्र के लिए एकत्र हुए थे।" },
+                    { v: 2, en: "One quiet morning, the storyteller Ugrashrava Sauti arrived humbly with folded hands, ready to share ancient legends he had heard.", hi: "एक शांत प्रातःकाल कथावाचक उग्रश्रवा सौति हाथ जोड़कर विनम्रता से वहाँ पहुँचे।" },
+                    { v: 3, en: "The sages warmly welcomed him and asked him to narrate the great epic composed by Sage Vyasa, the Mahabharata.", hi: "ऋषियों ने उनका आदर-सत्कार किया और महर्षि वेदव्यास द्वारा रचित महान इतिहास महाभारत को सुनाने का आग्रह किया।" },
+                    { v: 4, en: "Sauti began with reverence, explaining that this vast story illuminates duty, human emotion, destiny, courage, and the quiet path to inner peace.", hi: "सौति ने श्रद्धा पूर्वक कथा आरंभ करते हुए कहा कि यह महान ग्रंथ धर्म, मानवीय भावनाओं, साहस और आत्मिक शांति का मार्ग प्रकाशित करता है।" }
+                ]
+            }
+        };
+
+        /* -----------------------------------------------------------
+         * STATE & RUNTIME
+         * ----------------------------------------------------------- */
+        const STATE_KEY = "epic_story_state_v1";
+        const CACHE_KEY = "epic_story_cache_v1";
+
+        let state = {
+            darkMode: false,
+            voiceLang: 'en',
+            voiceRate: 1.0,
+            enVoiceURI: '',
+            hiVoiceURI: '',
+            apiKey: '',
+            geminiModel: 'gemini-3.5-flash-lite',
+            epic: 'ramayan',
+            book: 1,
+            chapter: 1,
+            verseIdx: 0
+        };
+
+        let currentChapterData = null;
+        let currentSourceLabel = 'Offline Ready';
+        let availableVoices = [];
+        let isPlaying = false;
+        let isPaused = false;
+        let playSessionId = 0;
+        let countdownTimer = null;
+        let libraryEpic = 'ramayan';
+
+        /* -----------------------------------------------------------
+         * HELPERS & STORAGE
+         * ----------------------------------------------------------- */
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STATE_KEY);
+                if (raw) state = Object.assign({}, state, JSON.parse(raw));
+            } catch (e) {}
+            document.documentElement.classList.toggle('dark', !!state.darkMode);
+            updateThemeIcon();
+        }
+        function saveState() {
+            try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (e) {}
+        }
+        function getCache() {
+            try { return JSON.parse(localStorage.getItem(CACHE_KEY) || '{}'); } catch { return {}; }
+        }
+        function saveCache(c) {
+            try { localStorage.setItem(CACHE_KEY, JSON.stringify(c)); } catch {}
+        }
+        function getChapterKey(epic, book, ch) {
+            return `${epic}_${book}_${ch}`;
+        }
+        function getChapterFilePath(epic, book, ch) {
+            const meta = EPICS_META[epic];
+            return `./data/${meta.folder}/${meta.bookPrefix}-${book}-ch-${ch}.json`;
+        }
+        function getBookMeta(epic, bookNum) {
+            return EPICS_META[epic].books.find(b => b.num === Number(bookNum)) || EPICS_META[epic].books[0];
+        }
+
+        /* -----------------------------------------------------------
+         * HARD-G PHONETIC SANITIZER & VOICE ENGINE
+         * ----------------------------------------------------------- */
+        function sanitizeEnglishForTTS(text) {
+            if (!text) return '';
+            const map = [
+                [/\bBhagavad[\s-]+Gita\b/gi, 'Bhagavad Geeta'],
+                [/\bGita\b/gi, 'Geeta'],
+                [/\bRamayana\b/gi, 'Raamaayana'],
+                [/\bRamayan\b/gi, 'Raamaayan'],
+                [/\bMahabharata\b/gi, 'Mahaabhaarata'],
+                [/\bMahabharat\b/gi, 'Mahaabhaarat'],
+                [/\bArjuna\b/gi, 'Ar-joona'],
+                [/\bKrishna\b/gi, 'Krish-na'],
+                [/\bDharma\b/gi, 'Dhar-ma'],
+                [/\bKarma\b/gi, 'Kar-ma'],
+                [/\bKurukshetra\b/gi, 'Kuru-kshetra'],
+                [/\bKanda\b/gi, 'Kaanda'],
+                [/\bParva\b/gi, 'Par-va']
+            ];
+            let out = text;
+            for (const [re, rep] of map) out = out.replace(re, rep);
+            return out;
+        }
+
+        function initVoices() {
+            if (!('speechSynthesis' in window)) return;
+            const load = () => {
+                availableVoices = window.speechSynthesis.getVoices() || [];
+                populateVoiceSelects();
+            };
+            load();
+            if (window.speechSynthesis.onvoiceschanged !== undefined) {
+                window.speechSynthesis.onvoiceschanged = load;
+            }
+        }
+
+        function isGenuineHindi(v) {
+            if (!v) return false;
+            const lang = (v.lang || '').toLowerCase();
+            const name = (v.name || '').toLowerCase();
+            if (lang.startsWith('hi')) return true;
+            if (lang.startsWith('en') && !name.includes('hindi')) return false;
+            return /lekha|google हिन्दी|hindi|swara|madhur|hemant|kalpana/i.test(name);
+        }
+
+        function getEnglishVoicesRanked() {
+            const list = availableVoices.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
+            const score = v => {
+                const n = (v.name || '').toLowerCase();
+                let s = 0;
+                if (/natural|enhanced|premium|neural/i.test(n)) s += 100;
+                if (/rishi|daniel|aaron|arthur|oliver|google uk english male|male/i.test(n)) s += 60;
+                if ((v.lang || '').toLowerCase() === 'en-in') s += 15;
+                if ((v.lang || '').toLowerCase() === 'en-gb') s += 10;
+                return s;
+            };
+            return list.sort((a, b) => score(b) - score(a));
+        }
+
+        function populateVoiceSelects() {
+            const enSel = document.getElementById('settingsEnVoice');
+            const hiSel = document.getElementById('settingsHiVoice');
+            const notice = document.getElementById('hiMissingNotice');
+            if (enSel) {
+                const enV = getEnglishVoicesRanked();
+                enSel.innerHTML = '<option value="">Auto (Best calm male voice)</option>' +
+                    enV.map(v => `<option value="${escapeHtml(v.voiceURI)}"${state.enVoiceURI === v.voiceURI ? ' selected' : ''}>${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`).join('');
+            }
+            const hiV = availableVoices.filter(isGenuineHindi);
+            if (hiSel) {
+                hiSel.innerHTML = '<option value="">Auto (Verified Hindi voice only)</option>' +
+                    hiV.map(v => `<option value="${escapeHtml(v.voiceURI)}"${state.hiVoiceURI === v.voiceURI ? ' selected' : ''}>${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`).join('');
+            }
+            if (notice) notice.classList.toggle('hidden', hiV.length > 0);
+        }
+
+        function pickVoice(lang) {
+            if (!availableVoices.length && 'speechSynthesis' in window) {
+                availableVoices = window.speechSynthesis.getVoices() || [];
+            }
+            if (lang === 'hi') {
+                const hiV = availableVoices.filter(isGenuineHindi);
+                if (!hiV.length) return null;
+                if (state.hiVoiceURI) {
+                    const match = hiV.find(v => v.voiceURI === state.hiVoiceURI);
+                    if (match) return match;
+                }
+                return hiV.find(v => (v.lang || '').toLowerCase() === 'hi-in') || hiV[0];
+            }
+            const enV = getEnglishVoicesRanked();
+            if (state.enVoiceURI) {
+                const match = enV.find(v => v.voiceURI === state.enVoiceURI);
+                if (match) return match;
+            }
+            return enV[0] || null;
+        }
+
+        function setSelectedVoice(lang, uri) {
+            if (lang === 'hi') state.hiVoiceURI = uri;
+            else state.enVoiceURI = uri;
+            saveState();
+            showToast((lang === 'hi' ? 'Hindi' : 'English') + ' voice saved');
+        }
+
+        function testVoice(lang) {
+            stopAllPlayback();
+            const text = lang === 'hi'
+                ? 'नमस्कार। यह रामायण और महाभारत की शांत कथा वाचन सेवा है।'
+                : 'Welcome. Sit back peacefully as the timeless story of the Ramayana and Mahabharata unfolds.';
+            speakSingleUtterance(text, lang, () => {});
+        }
+
+        function speakSingleUtterance(text, lang, onEndCallback) {
+            if (!('speechSynthesis' in window)) {
+                showToast('Speech is not supported in this browser.');
+                return false;
+            }
+            const voice = pickVoice(lang);
+            if (lang === 'hi' && !voice) {
+                showToast('No Hindi (hi-IN) voice installed. Open Settings.');
+                return false;
+            }
+            const clean = lang === 'en' ? sanitizeEnglishForTTS(text) : text;
+            const u = new SpeechSynthesisUtterance(clean);
+            u.lang = voice ? voice.lang : (lang === 'hi' ? 'hi-IN' : 'en-IN');
+            if (voice) u.voice = voice;
+            u.rate = Math.max(0.65, Math.min(1.4, (Number(state.voiceRate) || 1.0) * 0.90));
+            u.pitch = 0.92;
+            u.onend = () => { if (onEndCallback) onEndCallback(); };
+            u.onerror = () => { if (onEndCallback) onEndCallback(); };
+            window.speechSynthesis.speak(u);
+            return true;
+        }
+
+        /* -----------------------------------------------------------
+         * HYBRID CHAPTER LOADER (External JSON -> Bundled -> Cache -> AI)
+         * ----------------------------------------------------------- */
+        async function loadChapter(epic, book, chapter, silentPrefetch = false) {
+            const key = getChapterKey(epic, book, chapter);
+
+            // 1. Check External GitHub JSON file first
+            try {
+                const path = getChapterFilePath(epic, book, chapter);
+                const res = await fetch(path, { cache: 'no-cache' });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && Array.isArray(data.verses) && data.verses.length) {
+                        if (!silentPrefetch) currentSourceLabel = 'GitHub External JSON';
+                        return data;
+                    }
+                }
+            } catch (e) {}
+
+            // 2. Check Bundled sample chapters
+            if (BUNDLED_CHAPTERS[key]) {
+                if (!silentPrefetch) currentSourceLabel = 'Offline Bundled';
+                return BUNDLED_CHAPTERS[key];
+            }
+
+            // 3. Check localStorage Cache
+            const cache = getCache();
+            if (cache[key]) {
+                if (!silentPrefetch) currentSourceLabel = 'Cached Locally';
+                return cache[key];
+            }
+
+            // 4. Generate via Free Gemini API
+            if (!state.apiKey || !state.apiKey.trim()) {
+                if (!silentPrefetch) {
+                    currentSourceLabel = 'API Key Needed';
+                    showToast('Add your free Gemini API key in Settings to load new chapters.');
+                }
+                return null;
+            }
+
+            try {
+                if (!silentPrefetch) currentSourceLabel = 'Generating with AI...';
+                const epicMeta = EPICS_META[epic];
+                const bookMeta = getBookMeta(epic, book);
+                const model = state.geminiModel || 'gemini-3.5-flash-lite';
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(state.apiKey.trim())}`;
+                const prompt = `Summarize ${epicMeta.name_en} (${bookMeta.title_en}, Chapter ${chapter}) directly as a flowing, serene, verse-by-verse story in 8 to 12 key story beats (do NOT include Sanskrit shlokas). Return strictly JSON matching this schema: {"title_en": string, "title_hi": string, "verses": [{"v": number, "en": string, "hi": string}]}. Keep both English and Hindi (Devanagari) warm, natural, and storytelling-friendly.`;
+
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }],
+                        generationConfig: { responseMimeType: "application/json" }
+                    })
+                });
+                const json = await res.json();
+                if (!res.ok) throw new Error(json?.error?.message || `HTTP ${res.status}`);
+                const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!text) throw new Error('Empty response');
+                const parsed = JSON.parse(text);
+                const chapterObj = {
+                    epic, book: Number(book), chapter: Number(chapter),
+                    title_en: parsed.title_en || `${bookMeta.title_en}, Chapter ${chapter}`,
+                    title_hi: parsed.title_hi || `${bookMeta.title_hi}, अध्याय ${chapter}`,
+                    verses: Array.isArray(parsed.verses) ? parsed.verses : []
+                };
+                cache[key] = chapterObj;
+                saveCache(cache);
+                if (!silentPrefetch) currentSourceLabel = 'AI Generated & Cached';
+                return chapterObj;
+            } catch (err) {
+                if (!silentPrefetch) {
+                    currentSourceLabel = 'Load Error';
+                    showToast('Could not load chapter: ' + err.message);
+                }
+                return null;
+            }
+        }
+
+        function downloadCurrentChapterJSON() {
+            if (!currentChapterData) {
+                showToast('No chapter loaded to save.');
+                return;
+            }
+            const meta = EPICS_META[currentChapterData.epic];
+            const filename = `${meta.bookPrefix}-${currentChapterData.book}-ch-${currentChapterData.chapter}.json`;
+            const blob = new Blob([JSON.stringify(currentChapterData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast(`Saved ${filename} — upload to data/${meta.folder}/`);
+        }
+
+        /* -----------------------------------------------------------
+         * CONTINUOUS STORY PLAYBACK ENGINE (With 5-Second Chapter Pause)
+         * ----------------------------------------------------------- */
+        async function openChapter(epic, book, chapter, startVerseIdx = 0, autoPlay = false) {
+            stopAllPlayback();
+            state.epic = epic;
+            state.book = Number(book);
+            state.chapter = Number(chapter);
+            state.verseIdx = Number(startVerseIdx) || 0;
+            saveState();
+            updateEpicButtonsUI();
+
+            document.getElementById('playerSourceBadge').textContent = 'Loading...';
+            const data = await loadChapter(epic, book, chapter, false);
+            currentChapterData = data;
+            renderPlayer();
+
+            if (autoPlay && data) {
+                startContinuousPlayback(true);
+            }
+        }
+
+        function toggleContinuousPlay() {
+            if (!currentChapterData) {
+                openChapter(state.epic, state.book, state.chapter, state.verseIdx, true);
+                return;
+            }
+            if (isPlaying) {
+                if (isPaused) {
+                    window.speechSynthesis.resume();
+                    isPaused = false;
+                } else {
+                    window.speechSynthesis.pause();
+                    isPaused = true;
+                }
+                updatePlayButtonUI();
+                return;
+            }
+            startContinuousPlayback(state.verseIdx === 0);
+        }
+
+        function startContinuousPlayback(announceChapter = true) {
+            if (!currentChapterData || !currentChapterData.verses.length) return;
+            stopAllPlayback();
+            const mySession = ++playSessionId;
+            isPlaying = true;
+            isPaused = false;
+            updatePlayButtonUI();
+
+            // Silently pre-fetch the next chapter in background for seamless transition
+            const nxt = getNextChapterTarget(state.epic, state.book, state.chapter);
+            if (nxt) loadChapter(nxt.epic, nxt.book, nxt.chapter, true);
+
+            const lang = state.voiceLang || 'en';
+            const bookMeta = getBookMeta(state.epic, state.book);
+            const chTitle = lang === 'hi' ? (currentChapterData.title_hi || currentChapterData.title_en) : currentChapterData.title_en;
+
+            const playVerseLoop = () => {
+                if (mySession !== playSessionId) return;
+                if (!currentChapterData || state.verseIdx >= currentChapterData.verses.length) {
+                    // Chapter finished -> 5 second countdown pause -> next chapter
+                    beginFiveSecondChapterTransition(mySession);
+                    return;
+                }
+
+                const vObj = currentChapterData.verses[state.verseIdx];
+                const text = lang === 'hi' ? (vObj.hi || vObj.en) : (vObj.en || vObj.hi);
+                document.getElementById('playerVerseIndicator').textContent = `Narrating • Verse ${vObj.v}`;
+                document.getElementById('activeStoryText').textContent = text;
+                highlightActiveVerseInList();
+
+                const ok = speakSingleUtterance(text, lang, () => {
+                    if (mySession !== playSessionId) return;
+                    state.verseIdx++;
+                    saveState();
+                    setTimeout(playVerseLoop, 320);
+                });
+                if (!ok) {
+                    stopAllPlayback();
+                }
+            };
+
+            if (announceChapter) {
+                const announcement = lang === 'hi'
+                    ? `${bookMeta.title_hi}, अध्याय ${state.chapter}। ${chTitle}।`
+                    : `${bookMeta.title_en}, Chapter ${state.chapter}. ${chTitle}.`;
+                document.getElementById('playerVerseIndicator').textContent = `Announcing Chapter ${state.chapter}...`;
+                document.getElementById('activeStoryText').textContent = announcement;
+                const ok = speakSingleUtterance(announcement, lang, () => {
+                    if (mySession !== playSessionId) return;
+                    setTimeout(playVerseLoop, 450);
+                });
+                if (!ok) stopAllPlayback();
+            } else {
+                playVerseLoop();
+            }
+        }
+
+        function beginFiveSecondChapterTransition(mySession) {
+            const banner = document.getElementById('chapterCountdownBanner');
+            const secEl = document.getElementById('countdownSeconds');
+            let remaining = 5;
+            banner.classList.remove('hidden');
+            secEl.textContent = String(remaining);
+
+            countdownTimer = setInterval(async () => {
+                if (mySession !== playSessionId) {
+                    clearInterval(countdownTimer);
+                    banner.classList.add('hidden');
+                    return;
+                }
+                remaining--;
+                if (remaining > 0) {
+                    secEl.textContent = String(remaining);
+                } else {
+                    clearInterval(countdownTimer);
+                    banner.classList.add('hidden');
+                    await nextChapter(true);
+                }
+            }, 1000);
+        }
+
+        function getNextChapterTarget(epic, book, chapter) {
+            const books = EPICS_META[epic].books;
+            const bMeta = getBookMeta(epic, book);
+            if (chapter < bMeta.chapters) {
+                return { epic, book, chapter: chapter + 1 };
+            }
+            const nextBook = books.find(b => b.num === book + 1);
+            if (nextBook) {
+                return { epic, book: nextBook.num, chapter: 1 };
+            }
+            return null;
+        }
+
+        async function nextChapter(autoPlay = false) {
+            const nxt = getNextChapterTarget(state.epic, state.book, state.chapter);
+            if (!nxt) {
+                stopAllPlayback();
+                showToast('You have reached the end of this epic.');
+                return;
+            }
+            await openChapter(nxt.epic, nxt.book, nxt.chapter, 0, autoPlay);
+        }
+
+        async function prevChapter() {
+            let book = state.book;
+            let ch = state.chapter - 1;
+            if (ch < 1) {
+                const prevBook = EPICS_META[state.epic].books.find(b => b.num === book - 1);
+                if (!prevBook) return;
+                book = prevBook.num;
+                ch = prevBook.chapters;
+            }
+            await openChapter(state.epic, book, ch, 0, isPlaying);
+        }
+
+        function playFromVerse(idx) {
+            if (!currentChapterData) return;
+            state.verseIdx = idx;
+            saveState();
+            startContinuousPlayback(false);
+        }
+
+        function stopAllPlayback() {
+            playSessionId++;
+            if (countdownTimer) {
+                clearInterval(countdownTimer);
+                countdownTimer = null;
+            }
+            document.getElementById('chapterCountdownBanner').classList.add('hidden');
+            try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+            isPlaying = false;
+            isPaused = false;
+            updatePlayButtonUI();
+        }
+
+        function updatePlayButtonUI() {
+            const btn = document.getElementById('mainPlayPauseBtn');
+            if (!btn) return;
+            if (isPlaying && !isPaused) {
+                btn.innerHTML = '<i class="fa-solid fa-pause"></i> <span>Pause</span>';
+            } else if (isPlaying && isPaused) {
+                btn.innerHTML = '<i class="fa-solid fa-play"></i> <span>Resume</span>';
+            } else {
+                btn.innerHTML = '<i class="fa-solid fa-play"></i> <span>Play Story</span>';
+            }
+        }
+
+        /* -----------------------------------------------------------
+         * RENDERING & UI
+         * ----------------------------------------------------------- */
+        function renderPlayer() {
+            const epicMeta = EPICS_META[state.epic];
+            const bookMeta = getBookMeta(state.epic, state.book);
+            const lang = state.voiceLang || 'en';
+
+            document.getElementById('playerEpicBadge').textContent =
+                `${lang === 'hi' ? bookMeta.title_hi : bookMeta.title_en} • ${lang === 'hi' ? 'अध्याय' : 'Ch'} ${state.chapter}`;
+            document.getElementById('playerSourceBadge').textContent = currentSourceLabel;
+
+            if (!currentChapterData) {
+                document.getElementById('playerChapterTitle').textContent = `${bookMeta.title_en}, Chapter ${state.chapter}`;
+                document.getElementById('playerVerseIndicator').textContent = 'Not loaded yet';
+                document.getElementById('activeStoryText').textContent = 'Upload the JSON file to GitHub data/ folder or add your free Gemini API key in Settings to generate and cache this chapter.';
+                document.getElementById('chapterVersesList').innerHTML = '';
+                return;
+            }
+
+            const title = lang === 'hi' ? (currentChapterData.title_hi || currentChapterData.title_en) : currentChapterData.title_en;
+            document.getElementById('playerChapterTitle').textContent = title;
+            const curV = currentChapterData.verses[state.verseIdx] || currentChapterData.verses[0];
+            if (curV) {
+                document.getElementById('playerVerseIndicator').textContent = `Ready • Verse ${curV.v}`;
+                document.getElementById('activeStoryText').textContent = lang === 'hi' ? (curV.hi || curV.en) : (curV.en || curV.hi);
+            }
+
+            const listEl = document.getElementById('chapterVersesList');
+            listEl.innerHTML = currentChapterData.verses.map((vObj, idx) => {
+                const txt = lang === 'hi' ? (vObj.hi || vObj.en) : (vObj.en || vObj.hi);
+                return `<button type="button" id="verseRow-${idx}" onclick="playFromVerse(${idx})" class="w-full text-left glass-card rounded-2xl p-3.5 hover:border-saffron/50 transition-all flex gap-3 items-start ${idx === state.verseIdx ? 'active-verse-card' : ''}">
+                    <span class="shrink-0 w-7 h-7 rounded-full bg-saffronSoft dark:bg-saffronDarkSoft text-saffron text-xs font-semibold flex items-center justify-center mt-0.5">${vObj.v}</span>
+                    <p class="font-serif text-xs sm:text-sm leading-relaxed text-ink/90 dark:text-inkDark/90">${escapeHtml(txt)}</p>
+                </button>`;
+            }).join('');
+        }
+
+        function highlightActiveVerseInList() {
+            document.querySelectorAll('#chapterVersesList > button').forEach((el, idx) => {
+                el.classList.toggle('active-verse-card', idx === state.verseIdx);
+            });
+        }
+
+        function updateEpicButtonsUI() {
+            const ramBtn = document.getElementById('epicBtnRamayan');
+            const mhbBtn = document.getElementById('epicBtnMahabharat');
+            if (state.epic === 'ramayan') {
+                ramBtn.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all btn-gloss';
+                mhbBtn.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium transition-all text-inkMuted dark:text-inkDarkMuted';
+            } else {
+                mhbBtn.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all btn-gloss';
+                ramBtn.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium transition-all text-inkMuted dark:text-inkDarkMuted';
+            }
+        }
+
+        function selectEpic(epic) {
+            if (state.epic === epic && currentChapterData) return;
+            openChapter(epic, 1, 1, 0, false);
+        }
+
+        function setVoiceLanguage(lang) {
+            state.voiceLang = lang;
+            saveState();
+            updateVoiceUI();
+            if (isPlaying) startContinuousPlayback(false);
+            else renderPlayer();
+            showToast(lang === 'hi' ? 'Language: Hindi (हिन्दी)' : 'Language: English');
+        }
+
+        function toggleVoiceLanguage() {
+            setVoiceLanguage(state.voiceLang === 'hi' ? 'en' : 'hi');
+        }
+
+        function setVoiceRate(r) {
+            state.voiceRate = r;
+            saveState();
+            updateVoiceUI();
+            showToast(`Speed: ${r}x`);
+        }
+
+        function updateVoiceUI() {
+            const isHi = state.voiceLang === 'hi';
+            document.getElementById('headerLangBtn').textContent = isHi ? 'हिन्दी' : 'EN';
+            document.getElementById('playerLangEn').className = `px-2.5 py-1 rounded-lg font-medium border transition-colors ${!isHi ? 'bg-saffron text-white border-transparent' : 'border-borderLight dark:border-borderDark text-inkMuted'}`;
+            document.getElementById('playerLangHi').className = `px-2.5 py-1 rounded-lg font-medium border transition-colors ${isHi ? 'bg-saffron text-white border-transparent' : 'border-borderLight dark:border-borderDark text-inkMuted'}`;
+            [0.8, 1.0, 1.2].forEach(r => {
+                const el = document.getElementById(r === 0.8 ? 'playerRate08' : (r === 1.0 ? 'playerRate10' : 'playerRate12'));
+                if (el) el.className = `px-2 py-1 rounded-lg border text-[11px] ${Number(state.voiceRate) === r ? 'bg-saffron text-white border-transparent' : 'border-borderLight dark:border-borderDark text-inkMuted'}`;
+            });
+            populateVoiceSelects();
+        }
+
+        /* -----------------------------------------------------------
+         * LIBRARY & INSTANT JUMP
+         * ----------------------------------------------------------- */
+        function switchView(v) {
+            document.getElementById('view-player').classList.toggle('hidden', v !== 'player');
+            document.getElementById('view-library').classList.toggle('hidden', v !== 'library');
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const active = btn.getAttribute('data-nav') === v;
+                btn.classList.toggle('text-saffron', active);
+                btn.classList.toggle('text-inkMuted', !active);
+            });
+            if (v === 'library') {
+                populateJumpBooks();
+                renderBooksGrid();
+            }
+        }
+
+        function populateJumpBooks() {
+            const epic = document.getElementById('jumpEpic').value;
+            const sel = document.getElementById('jumpBook');
+            sel.innerHTML = EPICS_META[epic].books.map(b => `<option value="${b.num}">${b.num}. ${escapeHtml(b.title_en)} (${b.chapters} ch)</option>`).join('');
+        }
+
+        function executeInstantJump(autoPlay) {
+            const epic = document.getElementById('jumpEpic').value;
+            const book = parseInt(document.getElementById('jumpBook').value, 10) || 1;
+            const ch = Math.max(1, parseInt(document.getElementById('jumpChapter').value, 10) || 1);
+            const vIdx = Math.max(0, (parseInt(document.getElementById('jumpVerse').value, 10) || 1) - 1);
+            switchView('player');
+            openChapter(epic, book, ch, vIdx, autoPlay);
+        }
+
+        function setLibraryEpic(epic) {
+            libraryEpic = epic;
+            document.getElementById('libEpicRam').className = epic === 'ramayan' ? 'px-3 py-1 rounded-full text-xs font-medium btn-gloss' : 'px-3 py-1 rounded-full text-xs font-medium border border-borderLight dark:border-borderDark text-inkMuted';
+            document.getElementById('libEpicMhb').className = epic === 'mahabharat' ? 'px-3 py-1 rounded-full text-xs font-medium btn-gloss' : 'px-3 py-1 rounded-full text-xs font-medium border border-borderLight dark:border-borderDark text-inkMuted';
+            closeBookChapters();
+            renderBooksGrid();
+        }
+
+        function renderBooksGrid() {
+            const meta = EPICS_META[libraryEpic];
+            document.getElementById('dirTitle').textContent = `${meta.name_en} — ${meta.books.length} ${meta.bookLabel_en}s`;
+            document.getElementById('booksGrid').innerHTML = meta.books.map(b => `
+                <button type="button" onclick="openBookChapters(${b.num})" class="text-left glass-card rounded-2xl p-4 hover:border-saffron/50 transition-all flex items-center justify-between">
+                    <div>
+                        <p class="text-[11px] font-semibold text-saffron">${meta.bookLabel_en} ${b.num}</p>
+                        <p class="font-serif text-base font-medium text-ink dark:text-inkDark">${escapeHtml(b.title_en)}</p>
+                        <p class="font-devanagari text-xs text-inkMuted dark:text-inkDarkMuted">${escapeHtml(b.title_hi)}</p>
+                    </div>
+                    <span class="text-xs px-2.5 py-1 rounded-full bg-saffronSoft dark:bg-saffronDarkSoft text-saffron font-medium">${b.chapters} ch</span>
+                </button>
+            `).join('');
+        }
+
+        function openBookChapters(bookNum) {
+            const b = getBookMeta(libraryEpic, bookNum);
+            document.getElementById('booksGrid').classList.add('hidden');
+            document.getElementById('bookChaptersPanel').classList.remove('hidden');
+            document.getElementById('selectedBookTitle').textContent = `${b.title_en} (${b.chapters} Chapters)`;
+            const cache = getCache();
+            let html = '';
+            for (let c = 1; c <= b.chapters; c++) {
+                const key = getChapterKey(libraryEpic, bookNum, c);
+                const ready = Boolean(BUNDLED_CHAPTERS[key] || cache[key]);
+                html += `<button type="button" onclick="switchView('player'); openChapter('${libraryEpic}', ${bookNum}, ${c}, 0, true)" class="h-10 rounded-xl text-xs font-medium border transition-all ${ready ? 'border-amber-400 bg-saffronSoft dark:bg-saffronDarkSoft text-saffron font-semibold' : 'bg-white/50 dark:bg-white/5 border-borderLight dark:border-borderDark text-inkMuted hover:border-saffron'}">${c}</button>`;
+            }
+            document.getElementById('chaptersNumberGrid').innerHTML = html;
+        }
+
+        function closeBookChapters() {
+            document.getElementById('booksGrid').classList.remove('hidden');
+            document.getElementById('bookChaptersPanel').classList.add('hidden');
+        }
+
+        /* -----------------------------------------------------------
+         * SETTINGS, THEME & TOAST
+         * ----------------------------------------------------------- */
+        function toggleDarkMode() {
+            state.darkMode = !state.darkMode;
+            document.documentElement.classList.toggle('dark', state.darkMode);
+            updateThemeIcon();
+            saveState();
+        }
+        function updateThemeIcon() {
+            const btn = document.getElementById('themeToggleBtn');
+            if (btn) btn.innerHTML = state.darkMode ? '<i class="fa-regular fa-sun text-sm text-saffron"></i>' : '<i class="fa-regular fa-moon text-sm"></i>';
+        }
+        function openSettingsModal() {
+            document.getElementById('settingsApiKey').value = state.apiKey || '';
+            document.getElementById('settingsModel').value = state.geminiModel || 'gemini-3.5-flash-lite';
+            populateVoiceSelects();
+            document.getElementById('settingsModal').classList.remove('hidden');
+        }
+        function closeSettingsModal() {
+            document.getElementById('settingsModal').classList.add('hidden');
+        }
+        function saveSettingsFromUI() {
+            state.apiKey = document.getElementById('settingsApiKey').value.trim();
+            state.geminiModel = document.getElementById('settingsModel').value;
+            saveState();
+        }
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.style.opacity = '1';
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => { t.style.opacity = '0'; }, 2400);
+        }
+        function escapeHtml(s) {
+            const d = document.createElement('div');
+            d.textContent = s == null ? '' : String(s);
+            return d.innerHTML;
+        }
+
+        /* -----------------------------------------------------------
+         * BOOT
+         * ----------------------------------------------------------- */
+        document.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            initVoices();
+            updateVoiceUI();
+            updateEpicButtonsUI();
+            openChapter(state.epic, state.book, state.chapter, state.verseIdx, false);
+        });
+    </script>
+</body>
+</html>
