@@ -259,6 +259,7 @@
                     <div class="flex items-center gap-1.5">
                         <button type="button" onclick="setVoiceLanguage('en')" id="playerLangEn" class="px-2.5 py-1 rounded-lg font-medium border transition-colors">English</button>
                         <button type="button" onclick="setVoiceLanguage('hi')" id="playerLangHi" class="px-2.5 py-1 rounded-lg font-medium border transition-colors">हिन्दी</button>
+                        <button type="button" onclick="setVoiceLanguage('bn')" id="playerLangBn" class="px-2.5 py-1 rounded-lg font-medium border transition-colors">বাংলা</button>
                     </div>
                     <div class="flex items-center gap-1.5">
                         <button type="button" onclick="setVoiceRate(0.8)" id="playerRate08" class="px-2 py-1 rounded-lg border text-[11px]">0.8x</button>
@@ -382,6 +383,16 @@
                         No Hindi (hi-IN) voice found on this device. Install Hindi in iOS Settings &rarr; Accessibility &rarr; Spoken Content &rarr; Voices &rarr; Hindi.
                     </p>
                 </div>
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-medium">Bengali Voice (বাংলা — Piya Enhanced preferred)</label>
+                    <div class="flex gap-1.5">
+                        <select id="settingsBnVoice" onchange="setSelectedVoice('bn', this.value)" class="flex-1 min-w-0 px-2.5 py-2 rounded-xl bg-white dark:bg-black/30 border border-borderLight dark:border-borderDark text-[11px]"></select>
+                        <button type="button" onclick="testVoice('bn')" class="px-2.5 py-2 rounded-xl bg-saffronSoft dark:bg-saffronDarkSoft text-saffron text-[11px] font-semibold">Test</button>
+                    </div>
+                    <p id="bnMissingNotice" class="hidden text-[10px] text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/50 rounded-xl px-2.5 py-2">
+                        No Bengali (bn-IN / bn-BD) voice found on this device. On Mac/iOS, download <strong>Piya (Enhanced)</strong> in Accessibility &rarr; Spoken Content / Read &amp; Speak &rarr; Voices &rarr; Bengali.
+                    </p>
+                </div>
             </div>
 
             <!-- Gemini API Settings (Free Tier) -->
@@ -390,7 +401,7 @@
                 <p class="text-[10px] text-inkMuted dark:text-inkDarkMuted leading-relaxed">
                     The app first checks external GitHub files in <code>./data/ramayan/</code> or <code>./data/mahabharat/</code>. If not uploaded yet, it uses your free Gemini key and caches the chapter locally (plus you can click <strong>Save .json</strong> to upload to GitHub).
                 </p>
-                <input type="password" id="settingsApiKey" oninput="saveSettingsFromUI()" placeholder="Paste free Google AI Studio API key..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-black/30 border border-borderLight dark:border-borderDark text-xs">
+                <input type="password" id="settingsApiKey" oninput="saveSettingsFromUI()" placeholder="Using key inside index.html (leave blank unless overriding)" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-black/30 border border-borderLight dark:border-borderDark text-xs">
                 <select id="settingsModel" onchange="saveSettingsFromUI()" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-black/30 border border-borderLight dark:border-borderDark text-xs">
                     <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Fast / High Free Quota)</option>
                     <option value="gemini-3-flash-preview">gemini-3-flash-preview</option>
@@ -411,46 +422,50 @@
             ramayan: {
                 name_en: "Ramayana",
                 name_hi: "रामायण",
+                name_bn: "রামায়ণ",
                 folder: "ramayan",
                 bookPrefix: "kanda",
                 bookLabel_en: "Kanda",
                 bookLabel_hi: "काण्ड",
+                bookLabel_bn: "কাণ্ড",
                 books: [
-                    { num: 1, title_en: "Bala Kanda", title_hi: "बालकाण्ड", chapters: 77 },
-                    { num: 2, title_en: "Ayodhya Kanda", title_hi: "अयोध्याकाण्ड", chapters: 119 },
-                    { num: 3, title_en: "Aranya Kanda", title_hi: "अरण्यकाण्ड", chapters: 75 },
-                    { num: 4, title_en: "Kishkindha Kanda", title_hi: "किष्किन्धाकाण्ड", chapters: 67 },
-                    { num: 5, title_en: "Sundara Kanda", title_hi: "सुन्दरकाण्ड", chapters: 68 },
-                    { num: 6, title_en: "Yuddha Kanda", title_hi: "युद्धकाण्ड", chapters: 128 },
-                    { num: 7, title_en: "Uttara Kanda", title_hi: "उत्तरकाण्ड", chapters: 111 }
+                    { num: 1, title_en: "Bala Kanda", title_hi: "बालकाण्ड", title_bn: "বালকাণ্ড", chapters: 77 },
+                    { num: 2, title_en: "Ayodhya Kanda", title_hi: "अयोध्याकाण्ड", title_bn: "অযোধ্যাকাণ্ড", chapters: 119 },
+                    { num: 3, title_en: "Aranya Kanda", title_hi: "अरण्यकाण्ड", title_bn: "অরণ্যকাণ্ড", chapters: 75 },
+                    { num: 4, title_en: "Kishkindha Kanda", title_hi: "किष्किन्धाकाण्ड", title_bn: "কিষ্কিন্ধ্যাকাণ্ড", chapters: 67 },
+                    { num: 5, title_en: "Sundara Kanda", title_hi: "सुन्दरकाण्ड", title_bn: "সুন্দরকাণ্ড", chapters: 68 },
+                    { num: 6, title_en: "Yuddha Kanda", title_hi: "युद्धकाण्ड", title_bn: "যুদ্ধকাণ্ড", chapters: 128 },
+                    { num: 7, title_en: "Uttara Kanda", title_hi: "उत्तरकाण्ड", title_bn: "উত্তরকাণ্ড", chapters: 111 }
                 ]
             },
             mahabharat: {
                 name_en: "Mahabharata",
                 name_hi: "महाभारत",
+                name_bn: "মহাভারত",
                 folder: "mahabharat",
                 bookPrefix: "parva",
                 bookLabel_en: "Parva",
                 bookLabel_hi: "पर्व",
+                bookLabel_bn: "পর্ব",
                 books: [
-                    { num: 1, title_en: "Adi Parva", title_hi: "आदि पर्व", chapters: 225 },
-                    { num: 2, title_en: "Sabha Parva", title_hi: "सभा पर्व", chapters: 72 },
-                    { num: 3, title_en: "Vana Parva", title_hi: "वन पर्व", chapters: 313 },
-                    { num: 4, title_en: "Virata Parva", title_hi: "विराट पर्व", chapters: 72 },
-                    { num: 5, title_en: "Udyoga Parva", title_hi: "उद्योग पर्व", chapters: 199 },
-                    { num: 6, title_en: "Bhishma Parva", title_hi: "भीष्म पर्व", chapters: 124 },
-                    { num: 7, title_en: "Drona Parva", title_hi: "द्रोण पर्व", chapters: 202 },
-                    { num: 8, title_en: "Karna Parva", title_hi: "कर्ण पर्व", chapters: 96 },
-                    { num: 9, title_en: "Shalya Parva", title_hi: "शल्य पर्व", chapters: 65 },
-                    { num: 10, title_en: "Sauptika Parva", title_hi: "सौप्तिक पर्व", chapters: 18 },
-                    { num: 11, title_en: "Stri Parva", title_hi: "स्त्री पर्व", chapters: 27 },
-                    { num: 12, title_en: "Shanti Parva", title_hi: "शान्ति पर्व", chapters: 365 },
-                    { num: 13, title_en: "Anushasana Parva", title_hi: "अनुशासन पर्व", chapters: 168 },
-                    { num: 14, title_en: "Ashvamedhika Parva", title_hi: "आश्वमेधिक पर्व", chapters: 92 },
-                    { num: 15, title_en: "Ashramavasika Parva", title_hi: "आश्रमवासिक पर्व", chapters: 39 },
-                    { num: 16, title_en: "Mausala Parva", title_hi: "मौसल पर्व", chapters: 8 },
-                    { num: 17, title_en: "Mahaprasthanika Parva", title_hi: "महाप्रस्थानिक पर्व", chapters: 3 },
-                    { num: 18, title_en: "Svargarohana Parva", title_hi: "स्वर्गारोहण पर्व", chapters: 6 }
+                    { num: 1, title_en: "Adi Parva", title_hi: "आदि पर्व", title_bn: "আদি পর্ব", chapters: 225 },
+                    { num: 2, title_en: "Sabha Parva", title_hi: "सभा पर्व", title_bn: "সভা পর্ব", chapters: 72 },
+                    { num: 3, title_en: "Vana Parva", title_hi: "वन पर्व", title_bn: "বন পর্ব", chapters: 313 },
+                    { num: 4, title_en: "Virata Parva", title_hi: "विराट पर्व", title_bn: "বিরাট পর্ব", chapters: 72 },
+                    { num: 5, title_en: "Udyoga Parva", title_hi: "उद्योग पर्व", title_bn: "উদ্যোগ পর্ব", chapters: 199 },
+                    { num: 6, title_en: "Bhishma Parva", title_hi: "भीष्म पर्व", title_bn: "ভীষ্ম পর্ব", chapters: 124 },
+                    { num: 7, title_en: "Drona Parva", title_hi: "द्रोण पर्व", title_bn: "দ্রোণ পর্ব", chapters: 202 },
+                    { num: 8, title_en: "Karna Parva", title_hi: "कर्ण पर्व", title_bn: "কর্ণ পর্ব", chapters: 96 },
+                    { num: 9, title_en: "Shalya Parva", title_hi: "शल्य पर्व", title_bn: "শল্য পর্ব", chapters: 65 },
+                    { num: 10, title_en: "Sauptika Parva", title_hi: "सौप्तिक पर्व", title_bn: "সৌপ্তিক পর্ব", chapters: 18 },
+                    { num: 11, title_en: "Stri Parva", title_hi: "स्त्री पर्व", title_bn: "স্ত্রী পর্ব", chapters: 27 },
+                    { num: 12, title_en: "Shanti Parva", title_hi: "शान्ति पर्व", title_bn: "শান্তি পর্ব", chapters: 365 },
+                    { num: 13, title_en: "Anushasana Parva", title_hi: "अनुशासन पर्व", title_bn: "অনুশাসন পর্ব", chapters: 168 },
+                    { num: 14, title_en: "Ashvamedhika Parva", title_hi: "आश्वमेधिक पर्व", title_bn: "আশ্বমেধিক পর্ব", chapters: 92 },
+                    { num: 15, title_en: "Ashramavasika Parva", title_hi: "आश्रमवासिक पर्व", title_bn: "আশ্রমবাসিক পর্ব", chapters: 39 },
+                    { num: 16, title_en: "Mausala Parva", title_hi: "मौसल पर्व", title_bn: "মৌসল পর্ব", chapters: 8 },
+                    { num: 17, title_en: "Mahaprasthanika Parva", title_hi: "महाप्रस्थानिक पर्व", title_bn: "মহাপ্রস্থানিক পর্ব", chapters: 3 },
+                    { num: 18, title_en: "Svargarohana Parva", title_hi: "स्वर्गारोहण पर्व", title_bn: "স্বর্গারোহণ পর্ব", chapters: 6 }
                 ]
             }
         };
@@ -461,23 +476,25 @@
                 epic: "ramayan", book: 1, chapter: 1,
                 title_en: "Narada's Narration of Rama",
                 title_hi: "नारद द्वारा राम-कथा का संक्षेप",
+                title_bn: "নারদের মুখে রাম-কথার সংক্ষেপ",
                 verses: [
-                    { v: 1, en: "The great sage Valmiki, deeply devoted to spiritual study and truth, approached the celestial sage Narada and asked a heartfelt question.", hi: "तप और स्वाध्याय में लीन महर्षि वाल्मीकि ने देवर्षि नारद से एक अत्यंत सुंदर प्रश्न पूछा।" },
-                    { v: 2, en: "Is there anyone walking this earth today who is truly virtuous, brave, truthful, firm in vows, and dedicated to the welfare of all living beings?", hi: "हे मुनिश्रेष्ठ! इस समय संसार में ऐसा कौन पुरुष है जो गुणवान, वीर्यवान, धर्मज्ञ, कृतज्ञ और सत्यवादी हो?" },
-                    { v: 3, en: "Hearing this, Narada smiled with quiet joy and replied that such rare virtues indeed unite in one noble prince born in the lineage of Ikshvaku, known to all as Rama.", hi: "यह सुनकर देवर्षि नारद प्रसन्न हुए और बोले कि ऐसे दुर्लभ सद्गुण इक्ष्वाकु वंश में उत्पन्न एक ही महापुरुष में मिलते हैं, जिनका नाम श्रीराम है।" },
-                    { v: 4, en: "Rama is calm as the ocean, steadfast like the Himalayas, radiant in wisdom, gentle toward the humble, and a tireless protector of righteousness.", hi: "श्रीराम समुद्र के समान गंभीर, हिमालय के समान धैर्यवान, ज्ञान से तेजस्वी, दीनों के प्रति करुणावान और धर्म के निरंतर रक्षक हैं।" },
-                    { v: 5, en: "King Dasharatha joyfully resolved to crown his beloved eldest son as heir, yet to honor his father's sacred promise to Kaikeyi, Rama willingly accepted fourteen years of forest exile without a trace of anger.", hi: "राजा दशरथ ने अपने प्रिय ज्येष्ठ पुत्र को युवराज बनाने का निश्चय किया, किंतु पिता के सत्य वचन की रक्षा के लिए श्रीराम ने बिना किसी क्रोध के चौदह वर्षों का वनवास सहर्ष स्वीकार कर लिया।" }
+                    { v: 1, en: "The great sage Valmiki, deeply devoted to spiritual study and truth, approached the celestial sage Narada and asked a heartfelt question.", hi: "तप और स्वाध्याय में लीन महर्षि वाल्मीकि ने देवर्षि नारद से एक अत्यंत सुंदर प्रश्न पूछा।", bn: "তপ ও স্বাধ্যায়রত মহর্ষি বাল্মীকি দেবর্ষি নারদের কাছে এক অত্যন্ত সুন্দর প্রশ্ন করলেন।" },
+                    { v: 2, en: "Is there anyone walking this earth today who is truly virtuous, brave, truthful, firm in vows, and dedicated to the welfare of all living beings?", hi: "हे मुनिश्रेष्ठ! इस समय संसार में ऐसा कौन पुरुष है जो गुणवान, वीर्यवान, धर्मज्ञ, कृतज्ञ और सत्यवादी हो?", bn: "হে মুনিশ্রেষ্ঠ! বর্তমানে এই পৃথিবীতে এমন কে আছেন যিনি গুণবান, বীর্যবান, ধর্মজ্ঞ, কৃতজ্ঞ এবং সত্যবাদী?" },
+                    { v: 3, en: "Hearing this, Narada smiled with quiet joy and replied that such rare virtues indeed unite in one noble prince born in the lineage of Ikshvaku, known to all as Rama.", hi: "यह सुनकर देवर्षि नारद प्रसन्न हुए और बोले कि ऐसे दुर्लभ सद्गुण इक्ष्वाकु वंश में उत्पन्न एक ही महापुरुष में मिलते हैं, जिनका नाम श्रीराम है।", bn: "এই কথা শুনে দেবর্ষি নারদ প্রসন্ন হয়ে বললেন, এমন দুর্লভ সদ্গুণ ইক্ষ্বাকু বংশে জন্মগ্রহণকারী এক মহাপুরুষের মধ্যেই রয়েছে, যাঁর নাম শ্রীরাম।" },
+                    { v: 4, en: "Rama is calm as the ocean, steadfast like the Himalayas, radiant in wisdom, gentle toward the humble, and a tireless protector of righteousness.", hi: "श्रीराम समुद्र के समान गंभीर, हिमालय के समान धैर्यवान, ज्ञान से तेजस्वी, दीनों के प्रति करुणावान और धर्म के निरंतर रक्षक हैं।", bn: "শ্রীরাম সমুদ্রের মতো গম্ভীর, হিমালয়ের মতো ধৈর্যশীল, জ্ঞানে তেজস্বী, দীনদের প্রতি করুণাময় এবং ধর্মের নিরলস রক্ষক।" },
+                    { v: 5, en: "King Dasharatha joyfully resolved to crown his beloved eldest son as heir, yet to honor his father's sacred promise to Kaikeyi, Rama willingly accepted fourteen years of forest exile without a trace of anger.", hi: "राजा दशरथ ने अपने प्रिय ज्येष्ठ पुत्र को युवराज बनाने का निश्चय किया, किंतु पिता के सत्य वचन की रक्षा के लिए श्रीराम ने बिना किसी क्रोध के चौदह वर्षों का वनवास सहर्ष स्वीकार कर लिया।", bn: "রাজা দশরথ তাঁর প্রিয় জ্যেষ্ঠ পুত্রকে যুবরাজ করার সিদ্ধান্ত নিলেন, কিন্তু পিতার সত্য রক্ষা করতে শ্রীরাম কোনো ক্রোধ ছাড়াই চৌদ্দ বছরের বনবাস সানন্দে গ্রহণ করলেন।" }
                 ]
             },
             "mahabharat_1_1": {
                 epic: "mahabharat", book: 1, chapter: 1,
                 title_en: "The Gathering at Naimisharanya",
                 title_hi: "नैमिषारण्य में ऋषियों का समागम",
+                title_bn: "নৈমিষারণ্যে ঋষিদের সমাগম",
                 verses: [
-                    { v: 1, en: "In the sacred forest of Naimisharanya, sages gathered for a long spiritual retreat led by the wise Kulapati Shaunaka.", hi: "पवित्र नैमिषारण्य वन में कुलपति शौनक जी के नेतृत्व में अनेक ऋषि-मुनि एक दीर्घ सत्र के लिए एकत्र हुए थे।" },
-                    { v: 2, en: "One quiet morning, the storyteller Ugrashrava Sauti arrived humbly with folded hands, ready to share ancient legends he had heard.", hi: "एक शांत प्रातःकाल कथावाचक उग्रश्रवा सौति हाथ जोड़कर विनम्रता से वहाँ पहुँचे।" },
-                    { v: 3, en: "The sages warmly welcomed him and asked him to narrate the great epic composed by Sage Vyasa, the Mahabharata.", hi: "ऋषियों ने उनका आदर-सत्कार किया और महर्षि वेदव्यास द्वारा रचित महान इतिहास महाभारत को सुनाने का आग्रह किया।" },
-                    { v: 4, en: "Sauti began with reverence, explaining that this vast story illuminates duty, human emotion, destiny, courage, and the quiet path to inner peace.", hi: "सौति ने श्रद्धा पूर्वक कथा आरंभ करते हुए कहा कि यह महान ग्रंथ धर्म, मानवीय भावनाओं, साहस और आत्मिक शांति का मार्ग प्रकाशित करता है।" }
+                    { v: 1, en: "In the sacred forest of Naimisharanya, sages gathered for a long spiritual retreat led by the wise Kulapati Shaunaka.", hi: "पवित्र नैमिषारण्य वन में कुलपति शौनक जी के नेतृत्व में अनेक ऋषि-मुनि एक दीर्घ सत्र के लिए एकत्र हुए थे।", bn: "পবিত্র নৈমিষারণ্য বনে কুলপতি শৌনকের নেতৃত্বে বহু ঋষি-মুনি এক দীর্ঘ যজ্ঞসত্রে সমবেত হয়েছিলেন।" },
+                    { v: 2, en: "One quiet morning, the storyteller Ugrashrava Sauti arrived humbly with folded hands, ready to share ancient legends he had heard.", hi: "एक शांत प्रातःकाल कथावाचक उग्रश्रवा सौति हाथ जोड़कर विनम्रता से वहाँ पहुँचे।", bn: "এক শান্ত প্রভাতে কথক উগ্রশ্রবা সৌতি বিনম্রভাবে জোড়হাতে সেখানে উপস্থিত হলেন।" },
+                    { v: 3, en: "The sages warmly welcomed him and asked him to narrate the great epic composed by Sage Vyasa, the Mahabharata.", hi: "ऋषियों ने उनका आदर-सत्कार किया और महर्षि वेदव्यास द्वारा रचित महान इतिहास महाभारत को सुनाने का आग्रह किया।", bn: "ঋষিরা তাঁকে সাদরে অভ্যর্থনা জানালেন এবং মহর্ষি বেদব্যাস রচিত মহান ইতিহাস মহাভারত শোনানোর অনুরোধ করলেন।" },
+                    { v: 4, en: "Sauti began with reverence, explaining that this vast story illuminates duty, human emotion, destiny, courage, and the quiet path to inner peace.", hi: "सौति ने श्रद्धा पूर्वक कथा आरंभ करते हुए कहा कि यह महान ग्रंथ धर्म, मानवीय भावनाओं, साहस और आत्मिक शांति का मार्ग प्रकाशित करता है।", bn: "সৌতি শ্রদ্ধাভরে কথা আরম্ভ করে বললেন, এই মহান গ্রন্থ ধর্ম, মানবিক অনুভূতি, সাহস এবং আত্মিক শান্তির পথ আলোকিত করে।" }
                 ]
             }
         };
@@ -485,6 +502,11 @@
         /* -----------------------------------------------------------
          * STATE & RUNTIME
          * ----------------------------------------------------------- */
+        // ===========================================================
+        // PASTE YOUR GEMINI API KEY BELOW (works on all devices)
+        // ===========================================================
+        const DEFAULT_GEMINI_API_KEY = "const DEFAULT_GEMINI_API_KEY = "PASTE_YOUR_GEMINI_API_KEY_HERE";";
+
         const STATE_KEY = "epic_story_state_v1";
         const CACHE_KEY = "epic_story_cache_v1";
 
@@ -494,6 +516,7 @@
             voiceRate: 1.0,
             enVoiceURI: '',
             hiVoiceURI: '',
+            bnVoiceURI: '',
             apiKey: '',
             geminiModel: 'gemini-3.5-flash-lite',
             epic: 'ramayan',
@@ -501,6 +524,14 @@
             chapter: 1,
             verseIdx: 0
         };
+
+        function getActiveApiKey() {
+            const saved = (state.apiKey || '').trim();
+            if (saved) return saved;
+            const hardcoded = (DEFAULT_GEMINI_API_KEY || '').trim();
+            if (hardcoded && hardcoded !== "PASTE_YOUR_GEMINI_API_KEY_HERE") return hardcoded;
+            return '';
+        }
 
         let currentChapterData = null;
         let currentSourceLabel = 'Offline Ready';
@@ -599,6 +630,29 @@
             return /lekha|google हिन्दी|hindi|swara|madhur|hemant|kalpana/i.test(name);
         }
 
+        function isGenuineBengali(v) {
+            if (!v) return false;
+            const lang = (v.lang || '').toLowerCase();
+            const name = (v.name || '').toLowerCase();
+            if (lang.startsWith('bn')) return true;
+            if (lang.startsWith('en') && !/bengali|bangla|piya/i.test(name)) return false;
+            return /piya|bengali|bangla|বাংলা|tanishaa|bashkar|naba|pradeep/i.test(name);
+        }
+
+        function getBengaliVoicesRanked() {
+            const list = availableVoices.filter(isGenuineBengali);
+            const score = v => {
+                const n = (v.name || '').toLowerCase();
+                let s = 0;
+                if (/piya/i.test(n)) s += 150;
+                if (/enhanced|premium|natural|neural/i.test(n)) s += 100;
+                if ((v.lang || '').toLowerCase() === 'bn-in') s += 40;
+                if ((v.lang || '').toLowerCase() === 'bn-bd') s += 20;
+                return s;
+            };
+            return list.sort((a, b) => score(b) - score(a));
+        }
+
         function getEnglishVoicesRanked() {
             const list = availableVoices.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
             const score = v => {
@@ -633,6 +687,15 @@
                     hiV.map(v => `<option value="${escapeHtml(v.voiceURI)}"${state.hiVoiceURI === v.voiceURI ? ' selected' : ''}>${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`).join('');
             }
             if (notice) notice.classList.toggle('hidden', hiV.length > 0);
+
+            const bnSel = document.getElementById('settingsBnVoice');
+            const bnNotice = document.getElementById('bnMissingNotice');
+            const bnV = getBengaliVoicesRanked();
+            if (bnSel) {
+                bnSel.innerHTML = '<option value="">Auto (Piya Enhanced / Best Bengali voice)</option>' +
+                    bnV.map(v => `<option value="${escapeHtml(v.voiceURI)}"${state.bnVoiceURI === v.voiceURI ? ' selected' : ''}>${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`).join('');
+            }
+            if (bnNotice) bnNotice.classList.toggle('hidden', bnV.length > 0);
         }
 
         function pickVoice(lang) {
@@ -648,6 +711,15 @@
                 }
                 return hiV.find(v => (v.lang || '').toLowerCase() === 'hi-in') || hiV[0];
             }
+            if (lang === 'bn') {
+                const bnV = getBengaliVoicesRanked();
+                if (!bnV.length) return null;
+                if (state.bnVoiceURI) {
+                    const match = bnV.find(v => v.voiceURI === state.bnVoiceURI);
+                    if (match) return match;
+                }
+                return bnV[0];
+            }
             const enV = getEnglishVoicesRanked();
             if (state.enVoiceURI) {
                 const match = enV.find(v => v.voiceURI === state.enVoiceURI);
@@ -658,16 +730,20 @@
 
         function setSelectedVoice(lang, uri) {
             if (lang === 'hi') state.hiVoiceURI = uri;
+            else if (lang === 'bn') state.bnVoiceURI = uri;
             else state.enVoiceURI = uri;
             saveState();
-            showToast((lang === 'hi' ? 'Hindi' : 'English') + ' voice saved');
+            const label = lang === 'hi' ? 'Hindi' : (lang === 'bn' ? 'Bengali' : 'English');
+            showToast(label + ' voice saved');
         }
 
         function testVoice(lang) {
             stopAllPlayback();
             const text = lang === 'hi'
                 ? 'नमस्कार। यह रामायण और महाभारत की शांत कथा वाचन सेवा है।'
-                : 'Welcome. Sit back peacefully as the timeless story of the Ramayana and Mahabharata unfolds.';
+                : (lang === 'bn'
+                    ? 'নমস্কার। এটি রামায়ণ ও মহাভারতের শান্ত গল্প বলার আসর।'
+                    : 'Welcome. Sit back peacefully as the timeless story of the Ramayana and Mahabharata unfolds.');
             speakSingleUtterance(text, lang, () => {});
         }
 
@@ -681,9 +757,13 @@
                 showToast('No Hindi (hi-IN) voice installed. Open Settings.');
                 return false;
             }
+            if (lang === 'bn' && !voice) {
+                showToast('No Bengali voice found. Install Piya (Enhanced) in Mac/iOS Settings.');
+                return false;
+            }
             const clean = lang === 'en' ? sanitizeEnglishForTTS(text) : text;
             const u = new SpeechSynthesisUtterance(clean);
-            u.lang = voice ? voice.lang : (lang === 'hi' ? 'hi-IN' : 'en-IN');
+            u.lang = voice ? voice.lang : (lang === 'hi' ? 'hi-IN' : (lang === 'bn' ? 'bn-IN' : 'en-IN'));
             if (voice) u.voice = voice;
             // Neutral pitch (1.0) and native 1.0x rate eliminate syllable shaking on Indian names
             u.rate = Math.max(0.75, Math.min(1.4, Number(state.voiceRate) || 1.0));
@@ -727,7 +807,8 @@
             }
 
             // 4. Generate via Free Gemini API
-            if (!state.apiKey || !state.apiKey.trim()) {
+            const activeKey = getActiveApiKey();
+            if (!activeKey) {
                 if (!silentPrefetch) {
                     currentSourceLabel = 'API Key Needed';
                     showToast('Add your free Gemini API key in Settings to load new chapters.');
@@ -740,8 +821,8 @@
                 const epicMeta = EPICS_META[epic];
                 const bookMeta = getBookMeta(epic, book);
                 const model = state.geminiModel || 'gemini-3.5-flash-lite';
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(state.apiKey.trim())}`;
-                const prompt = `Summarize ${epicMeta.name_en} (${bookMeta.title_en}, Chapter ${chapter}) directly as a flowing, serene, verse-by-verse story in 8 to 12 key story beats (do NOT include Sanskrit shlokas). Return strictly JSON matching this schema: {"title_en": string, "title_hi": string, "verses": [{"v": number, "en": string, "hi": string}]}. Keep both English and Hindi (Devanagari) warm, natural, and storytelling-friendly.`;
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(activeKey)}`;
+                const prompt = `Summarize ${epicMeta.name_en} (${bookMeta.title_en}, Chapter ${chapter}) directly as a flowing, serene, verse-by-verse story in 8 to 12 key story beats (do NOT include Sanskrit shlokas). Return strictly JSON matching this schema: {"title_en": string, "title_hi": string, "title_bn": string, "verses": [{"v": number, "en": string, "hi": string, "bn": string}]}. Keep English, Hindi (Devanagari), and Bengali (বাংলা script) warm, natural, and storytelling-friendly.`;
 
                 const res = await fetch(url, {
                     method: 'POST',
@@ -760,6 +841,7 @@
                     epic, book: Number(book), chapter: Number(chapter),
                     title_en: parsed.title_en || `${bookMeta.title_en}, Chapter ${chapter}`,
                     title_hi: parsed.title_hi || `${bookMeta.title_hi}, अध्याय ${chapter}`,
+                    title_bn: parsed.title_bn || `${bookMeta.title_bn || bookMeta.title_en}, অধ্যায় ${chapter}`,
                     verses: Array.isArray(parsed.verses) ? parsed.verses : []
                 };
                 cache[key] = chapterObj;
@@ -847,7 +929,7 @@
 
             const lang = state.voiceLang || 'en';
             const bookMeta = getBookMeta(state.epic, state.book);
-            const chTitle = lang === 'hi' ? (currentChapterData.title_hi || currentChapterData.title_en) : currentChapterData.title_en;
+            const chTitle = lang === 'hi' ? (currentChapterData.title_hi || currentChapterData.title_en) : (lang === 'bn' ? (currentChapterData.title_bn || currentChapterData.title_en) : currentChapterData.title_en);
 
             const playVerseLoop = () => {
                 if (mySession !== playSessionId) return;
@@ -858,7 +940,7 @@
                 }
 
                 const vObj = currentChapterData.verses[state.verseIdx];
-                const text = lang === 'hi' ? (vObj.hi || vObj.en) : (vObj.en || vObj.hi);
+                const text = lang === 'hi' ? (vObj.hi || vObj.en) : (lang === 'bn' ? (vObj.bn || vObj.en || vObj.hi) : (vObj.en || vObj.hi));
                 document.getElementById('playerVerseIndicator').textContent = `Narrating • Verse ${vObj.v}`;
                 document.getElementById('activeStoryText').textContent = text;
                 highlightActiveVerseInList();
@@ -877,7 +959,9 @@
             if (announceChapter) {
                 const announcement = lang === 'hi'
                     ? `${bookMeta.title_hi}, अध्याय ${state.chapter}। ${chTitle}।`
-                    : `${bookMeta.title_en}, Chapter ${state.chapter}. ${chTitle}.`;
+                    : (lang === 'bn'
+                        ? `${bookMeta.title_bn || bookMeta.title_en}, অধ্যায় ${state.chapter}। ${chTitle}।`
+                        : `${bookMeta.title_en}, Chapter ${state.chapter}. ${chTitle}.`);
                 document.getElementById('playerVerseIndicator').textContent = `Announcing Chapter ${state.chapter}...`;
                 document.getElementById('activeStoryText').textContent = announcement;
                 const ok = speakSingleUtterance(announcement, lang, () => {
@@ -990,7 +1074,7 @@
             const lang = state.voiceLang || 'en';
 
             document.getElementById('playerEpicBadge').textContent =
-                `${lang === 'hi' ? bookMeta.title_hi : bookMeta.title_en} • ${lang === 'hi' ? 'अध्याय' : 'Ch'} ${state.chapter}`;
+                `${lang === 'hi' ? bookMeta.title_hi : (lang === 'bn' ? (bookMeta.title_bn || bookMeta.title_en) : bookMeta.title_en)} • ${lang === 'hi' ? 'अध्याय' : (lang === 'bn' ? 'অধ্যায়' : 'Ch')} ${state.chapter}`;
             document.getElementById('playerSourceBadge').textContent = currentSourceLabel;
 
             if (!currentChapterData) {
@@ -1001,17 +1085,17 @@
                 return;
             }
 
-            const title = lang === 'hi' ? (currentChapterData.title_hi || currentChapterData.title_en) : currentChapterData.title_en;
+            const title = lang === 'hi' ? (currentChapterData.title_hi || currentChapterData.title_en) : (lang === 'bn' ? (currentChapterData.title_bn || currentChapterData.title_en) : currentChapterData.title_en);
             document.getElementById('playerChapterTitle').textContent = title;
             const curV = currentChapterData.verses[state.verseIdx] || currentChapterData.verses[0];
             if (curV) {
                 document.getElementById('playerVerseIndicator').textContent = `Ready • Verse ${curV.v}`;
-                document.getElementById('activeStoryText').textContent = lang === 'hi' ? (curV.hi || curV.en) : (curV.en || curV.hi);
+                document.getElementById('activeStoryText').textContent = lang === 'hi' ? (curV.hi || curV.en) : (lang === 'bn' ? (curV.bn || curV.en || curV.hi) : (curV.en || curV.hi));
             }
 
             const listEl = document.getElementById('chapterVersesList');
             listEl.innerHTML = currentChapterData.verses.map((vObj, idx) => {
-                const txt = lang === 'hi' ? (vObj.hi || vObj.en) : (vObj.en || vObj.hi);
+                const txt = lang === 'hi' ? (vObj.hi || vObj.en) : (lang === 'bn' ? (vObj.bn || vObj.en || vObj.hi) : (vObj.en || vObj.hi));
                 return `<button type="button" id="verseRow-${idx}" onclick="playFromVerse(${idx})" class="w-full text-left glass-card rounded-2xl p-3.5 hover:border-saffron/50 transition-all flex gap-3 items-start ${idx === state.verseIdx ? 'active-verse-card' : ''}">
                     <span class="shrink-0 w-7 h-7 rounded-full bg-saffronSoft dark:bg-saffronDarkSoft text-saffron text-xs font-semibold flex items-center justify-center mt-0.5">${vObj.v}</span>
                     <p class="font-serif text-xs sm:text-sm leading-relaxed text-ink/90 dark:text-inkDark/90">${escapeHtml(txt)}</p>
@@ -1048,11 +1132,14 @@
             updateVoiceUI();
             if (isPlaying) startContinuousPlayback(false);
             else renderPlayer();
-            showToast(lang === 'hi' ? 'Language: Hindi (हिन्दी)' : 'Language: English');
+            const label = lang === 'hi' ? 'Hindi (हिन्दी)' : (lang === 'bn' ? 'Bengali (বাংলা)' : 'English');
+            showToast('Language: ' + label);
         }
 
         function toggleVoiceLanguage() {
-            setVoiceLanguage(state.voiceLang === 'hi' ? 'en' : 'hi');
+            const order = ['en', 'hi', 'bn'];
+            const next = order[(order.indexOf(state.voiceLang) + 1) % order.length];
+            setVoiceLanguage(next);
         }
 
         function setVoiceRate(r) {
@@ -1063,10 +1150,12 @@
         }
 
         function updateVoiceUI() {
-            const isHi = state.voiceLang === 'hi';
-            document.getElementById('headerLangBtn').textContent = isHi ? 'हिन्दी' : 'EN';
-            document.getElementById('playerLangEn').className = `px-2.5 py-1 rounded-lg font-medium border transition-colors ${!isHi ? 'bg-saffron text-white border-transparent' : 'border-borderLight dark:border-borderDark text-inkMuted'}`;
-            document.getElementById('playerLangHi').className = `px-2.5 py-1 rounded-lg font-medium border transition-colors ${isHi ? 'bg-saffron text-white border-transparent' : 'border-borderLight dark:border-borderDark text-inkMuted'}`;
+            const lang = state.voiceLang || 'en';
+            document.getElementById('headerLangBtn').textContent = lang === 'hi' ? 'हिन्दी' : (lang === 'bn' ? 'বাংলা' : 'EN');
+            document.getElementById('playerLangEn').className = `px-2.5 py-1 rounded-lg font-medium border transition-colors ${lang === 'en' ? 'bg-saffron text-white border-transparent' : 'border-borderLight dark:border-borderDark text-inkMuted'}`;
+            document.getElementById('playerLangHi').className = `px-2.5 py-1 rounded-lg font-medium border transition-colors ${lang === 'hi' ? 'bg-saffron text-white border-transparent' : 'border-borderLight dark:border-borderDark text-inkMuted'}`;
+            const bnBtn = document.getElementById('playerLangBn');
+            if (bnBtn) bnBtn.className = `px-2.5 py-1 rounded-lg font-medium border transition-colors ${lang === 'bn' ? 'bg-saffron text-white border-transparent' : 'border-borderLight dark:border-borderDark text-inkMuted'}`;
             [0.8, 1.0, 1.2].forEach(r => {
                 const el = document.getElementById(r === 0.8 ? 'playerRate08' : (r === 1.0 ? 'playerRate10' : 'playerRate12'));
                 if (el) el.className = `px-2 py-1 rounded-lg border text-[11px] ${Number(state.voiceRate) === r ? 'bg-saffron text-white border-transparent' : 'border-borderLight dark:border-borderDark text-inkMuted'}`;
