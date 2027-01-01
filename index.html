@@ -543,24 +543,16 @@
         }
 
         /* -----------------------------------------------------------
-         * HARD-G PHONETIC SANITIZER & VOICE ENGINE
+         * SMOOTH PHONETIC SANITIZER & VOICE ENGINE
          * ----------------------------------------------------------- */
         function sanitizeEnglishForTTS(text) {
             if (!text) return '';
+            // Only fix hard-G and genuinely mispronounced words—no hyphens that cause stuttering
             const map = [
                 [/\bBhagavad[\s-]+Gita\b/gi, 'Bhagavad Geeta'],
                 [/\bGita\b/gi, 'Geeta'],
-                [/\bRamayana\b/gi, 'Raamaayana'],
-                [/\bRamayan\b/gi, 'Raamaayan'],
-                [/\bMahabharata\b/gi, 'Mahaabhaarata'],
-                [/\bMahabharat\b/gi, 'Mahaabhaarat'],
-                [/\bArjuna\b/gi, 'Ar-joona'],
-                [/\bKrishna\b/gi, 'Krish-na'],
-                [/\bDharma\b/gi, 'Dhar-ma'],
-                [/\bKarma\b/gi, 'Kar-ma'],
-                [/\bKurukshetra\b/gi, 'Kuru-kshetra'],
-                [/\bKanda\b/gi, 'Kaanda'],
-                [/\bParva\b/gi, 'Par-va']
+                [/\bRamayana\b/gi, 'Ramayana'],
+                [/\bMahabharata\b/gi, 'Mahabharata']
             ];
             let out = text;
             for (const [re, rep] of map) out = out.replace(re, rep);
@@ -593,10 +585,13 @@
             const score = v => {
                 const n = (v.name || '').toLowerCase();
                 let s = 0;
-                if (/natural|enhanced|premium|neural/i.test(n)) s += 100;
-                if (/rishi|daniel|aaron|arthur|oliver|google uk english male|male/i.test(n)) s += 60;
-                if ((v.lang || '').toLowerCase() === 'en-in') s += 15;
-                if ((v.lang || '').toLowerCase() === 'en-gb') s += 10;
+                // Prioritize the smoothest, clearest Apple/Google voices
+                if (/natural|enhanced|premium|neural/i.test(n)) s += 120;
+                if (/samantha|ava|daniel|rishi|aaron|arthur|oliver|karen|moira|google uk english male|google us english/i.test(n)) s += 60;
+                if (/compact|eloquence|albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|jester|organ|pipe|superstar|trinoids|whisper|zarvox/i.test(n)) s -= 200;
+                if ((v.lang || '').toLowerCase() === 'en-in') s += 20;
+                if ((v.lang || '').toLowerCase() === 'en-gb') s += 12;
+                if ((v.lang || '').toLowerCase() === 'en-us') s += 8;
                 return s;
             };
             return list.sort((a, b) => score(b) - score(a));
@@ -669,8 +664,11 @@
             const u = new SpeechSynthesisUtterance(clean);
             u.lang = voice ? voice.lang : (lang === 'hi' ? 'hi-IN' : 'en-IN');
             if (voice) u.voice = voice;
-            u.rate = Math.max(0.65, Math.min(1.4, (Number(state.voiceRate) || 1.0) * 0.90));
-            u.pitch = 0.92;
+            // Keep English pitch neutral (1.0) and rate clean to prevent warbling/shaking
+            u.rate = lang === 'en'
+                ? Math.max(0.75, Math.min(1.4, (Number(state.voiceRate) || 1.0) * 0.96))
+                : Math.max(0.70, Math.min(1.4, (Number(state.voiceRate) || 1.0) * 0.92));
+            u.pitch = 1.0;
             u.onend = () => { if (onEndCallback) onEndCallback(); };
             u.onerror = () => { if (onEndCallback) onEndCallback(); };
             window.speechSynthesis.speak(u);
